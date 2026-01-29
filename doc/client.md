@@ -9,7 +9,7 @@ The following parameters are configurable for the API Client:
 | httpClientConfig | [`Consumer<HttpClientConfiguration.Builder>`](../doc/http-client-configuration-builder.md) | Set up Http Client Configuration instance. |
 | loggingConfig | [`Consumer<ApiLoggingConfiguration.Builder>`](../doc/api-logging-configuration-builder.md) | Set up Logging Configuration instance. |
 | bearerAuthCredentials | [`BearerAuthCredentials`](auth/oauth-2-bearer-token.md) | The Credentials Setter for OAuth 2 Bearer token |
-| oauth2Credentials | [`Oauth2Credentials`](auth/oauth-2-authorization-code-grant.md) | The Credentials Setter for OAuth 2 Authorization Code Grant |
+| thirdpartytokenCredentials | [`ThirdpartytokenCredentials`](auth/oauth-2-authorization-code-grant.md) | The Credentials Setter for OAuth 2 Authorization Code Grant |
 
 The API client can be initialized as follows:
 
@@ -17,10 +17,10 @@ The API client can be initialized as follows:
 import com.tesla.cloud.vn.na.prd.fleetapi.Environment;
 import com.tesla.cloud.vn.na.prd.fleetapi.TeslaFleetManagementApiClient;
 import com.tesla.cloud.vn.na.prd.fleetapi.authentication.BearerAuthModel;
-import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Model;
+import com.tesla.cloud.vn.na.prd.fleetapi.authentication.ThirdpartytokenModel;
 import com.tesla.cloud.vn.na.prd.fleetapi.exceptions.ApiException;
 import com.tesla.cloud.vn.na.prd.fleetapi.http.response.ApiResponse;
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeOauth2;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeThirdpartytoken;
 import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
 import java.io.IOException;
 import java.util.Arrays;
@@ -39,14 +39,14 @@ public class Program {
                     "AccessToken"
                 )
                 .build())
-            .oauth2Credentials(new Oauth2Model.Builder(
+            .thirdpartytokenCredentials(new ThirdpartytokenModel.Builder(
                     "OAuthClientId",
                     "OAuthClientSecret",
                     "OAuthRedirectUri"
                 )
                 .oAuthScopes(Arrays.asList(
-                        OAuthScopeOauth2.OPENID,
-                        OAuthScopeOauth2.OFFLINE_ACCESS
+                        OAuthScopeThirdpartytoken.OPENID,
+                        OAuthScopeThirdpartytoken.OFFLINE_ACCESS
                     ))
                 .build())
             .environment(Environment.PRODUCTION)
@@ -82,7 +82,7 @@ The gateway for the SDK. This class acts as a factory for the Controllers and al
 | `getHttpClientConfig()` | Http Client Configuration instance. | [`ReadonlyHttpClientConfiguration`](../doc/http-client-configuration.md) |
 | `getLoggingConfig()` | Logging Configuration instance. | [`ReadonlyLoggingConfiguration`](../doc/api-logging-configuration.md) |
 | `getBearerAuthCredentials()` | The credentials to use with BearerAuth. | [`BearerAuthCredentials`](auth/oauth-2-bearer-token.md) |
-| `getOauth2Credentials()` | The credentials to use with Oauth2. | [`Oauth2Credentials`](auth/oauth-2-authorization-code-grant.md) |
+| `getThirdpartytokenCredentials()` | The credentials to use with Thirdpartytoken. | [`ThirdpartytokenCredentials`](auth/oauth-2-authorization-code-grant.md) |
 | `getBaseUri(Server server)` | Get base URI by current environment | `String` |
 | `getBaseUri()` | Get base URI by current environment | `String` |
 

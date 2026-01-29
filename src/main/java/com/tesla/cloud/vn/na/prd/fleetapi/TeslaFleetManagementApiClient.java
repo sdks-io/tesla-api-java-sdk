@@ -9,9 +9,9 @@ package com.tesla.cloud.vn.na.prd.fleetapi;
 import com.tesla.cloud.vn.na.prd.fleetapi.authentication.BearerAuthCredentials;
 import com.tesla.cloud.vn.na.prd.fleetapi.authentication.BearerAuthManager;
 import com.tesla.cloud.vn.na.prd.fleetapi.authentication.BearerAuthModel;
-import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Credentials;
-import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Manager;
-import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Model;
+import com.tesla.cloud.vn.na.prd.fleetapi.authentication.ThirdpartytokenCredentials;
+import com.tesla.cloud.vn.na.prd.fleetapi.authentication.ThirdpartytokenManager;
+import com.tesla.cloud.vn.na.prd.fleetapi.authentication.ThirdpartytokenModel;
 import com.tesla.cloud.vn.na.prd.fleetapi.controllers.ChargingController;
 import com.tesla.cloud.vn.na.prd.fleetapi.controllers.EnergyController;
 import com.tesla.cloud.vn.na.prd.fleetapi.controllers.OAuthAuthorizationController;
@@ -55,7 +55,7 @@ public final class TeslaFleetManagementApiClient implements Configuration {
 
     private static final CompatibilityFactory compatibilityFactory = new CompatibilityFactoryImpl();
 
-    private static String userAgent = "Java SDK, Version: 1.0.2, on OS {os-info}";
+    private static String userAgent = "Java SDK, Version: 1.0.3, on OS {os-info}";
 
     /**
      * Current API environment.
@@ -88,14 +88,14 @@ public final class TeslaFleetManagementApiClient implements Configuration {
     private BearerAuthModel bearerAuthModel;
 
     /**
-     * Oauth2Manager.
+     * ThirdpartytokenManager.
      */
-    private Oauth2Manager oauth2Manager;
+    private ThirdpartytokenManager thirdpartytokenManager;
 
     /**
-     * The instance of Oauth2Model.
+     * The instance of ThirdpartytokenModel.
      */
-    private Oauth2Model oauth2Model;
+    private ThirdpartytokenModel thirdpartytokenModel;
 
     /**
      * Map of authentication Managers.
@@ -110,7 +110,7 @@ public final class TeslaFleetManagementApiClient implements Configuration {
     private TeslaFleetManagementApiClient(Environment environment, HttpClient httpClient,
             ReadonlyHttpClientConfiguration httpClientConfig,
             ReadonlyLoggingConfiguration loggingConfig, BearerAuthModel bearerAuthModel,
-            Oauth2Model oauth2Model, HttpCallback httpCallback) {
+            ThirdpartytokenModel thirdpartytokenModel, HttpCallback httpCallback) {
         this.environment = environment;
         this.httpClient = httpClient;
         this.httpClientConfig = httpClientConfig;
@@ -118,13 +118,13 @@ public final class TeslaFleetManagementApiClient implements Configuration {
         this.httpCallback = httpCallback;
 
         this.bearerAuthModel = bearerAuthModel;
-        this.oauth2Model = oauth2Model;
+        this.thirdpartytokenModel = thirdpartytokenModel;
 
         this.bearerAuthManager = new BearerAuthManager(bearerAuthModel);
         this.authentications.put("bearerAuth", bearerAuthManager);
 
-        this.oauth2Manager = new Oauth2Manager(oauth2Model);
-        this.authentications.put("oauth2", oauth2Manager);
+        this.thirdpartytokenManager = new ThirdpartytokenManager(thirdpartytokenModel);
+        this.authentications.put("thirdpartytoken", thirdpartytokenManager);
 
         GlobalConfiguration globalConfig = new GlobalConfiguration.Builder()
                 .httpClient(httpClient).baseUri(server -> getBaseUri(server))
@@ -134,7 +134,7 @@ public final class TeslaFleetManagementApiClient implements Configuration {
                 .userAgent(userAgent)
                 .loggingConfiguration(((ApiLoggingConfiguration) loggingConfig).getConfiguration())
                 .build();
-        this.oauth2Manager.applyGlobalConfiguration(globalConfig);
+        this.thirdpartytokenManager.applyGlobalConfiguration(globalConfig);
 
         charging = new ChargingController(globalConfig);
         energy = new EnergyController(globalConfig);
@@ -264,19 +264,19 @@ public final class TeslaFleetManagementApiClient implements Configuration {
         return getBearerAuthCredentials().getAccessToken();
     }
     /**
-     * The credentials to use with Oauth2.
-     * @return oauth2Credentials
+     * The credentials to use with Thirdpartytoken.
+     * @return thirdpartytokenCredentials
      */
-    public Oauth2Credentials getOauth2Credentials() {
-        return oauth2Manager;
+    public ThirdpartytokenCredentials getThirdpartytokenCredentials() {
+        return thirdpartytokenManager;
     }
 
     /**
-     * The auth credential model for Oauth2.
-     * @return the instance of Oauth2Model
+     * The auth credential model for Thirdpartytoken.
+     * @return the instance of ThirdpartytokenModel
      */
-    public Oauth2Model getOauth2Model() {
-        return oauth2Model;
+    public ThirdpartytokenModel getThirdpartytokenModel() {
+        return thirdpartytokenModel;
     }
     /**
      * The timeout to use for making HTTP requests.
@@ -362,7 +362,7 @@ public final class TeslaFleetManagementApiClient implements Configuration {
         builder.httpClient = getHttpClient();
         builder.bearerAuthCredentials(getBearerAuthModel()
                 .toBuilder().build());
-        builder.oauth2Credentials(getOauth2Model()
+        builder.thirdpartytokenCredentials(getThirdpartytokenModel()
                 .toBuilder().build());
         builder.httpCallback = httpCallback;
         builder.httpClientConfig(() -> ((HttpClientConfiguration) httpClientConfig).newBuilder());
@@ -378,7 +378,8 @@ public final class TeslaFleetManagementApiClient implements Configuration {
         private Environment environment = Environment.PRODUCTION;
         private HttpClient httpClient;
         private BearerAuthModel bearerAuthModel = new BearerAuthModel.Builder("").build();
-        private Oauth2Model oauth2Model = new Oauth2Model.Builder("", "", "").build();
+        private ThirdpartytokenModel thirdpartytokenModel =
+                new ThirdpartytokenModel.Builder("", "", "").build();
         private HttpCallback httpCallback = null;
         private HttpClientConfiguration.Builder httpClientConfigBuilder =
                 new HttpClientConfiguration.Builder();
@@ -396,12 +397,12 @@ public final class TeslaFleetManagementApiClient implements Configuration {
         }
 
         /**
-         * Credentials setter for Oauth2Credentials.
-         * @param oauth2Model The instance of Oauth2Model.
+         * Credentials setter for ThirdpartytokenCredentials.
+         * @param thirdpartytokenModel The instance of ThirdpartytokenModel.
          * @return The current instance of builder.
          */
-        public Builder oauth2Credentials(Oauth2Model oauth2Model) {
-            this.oauth2Model = oauth2Model;
+        public Builder thirdpartytokenCredentials(ThirdpartytokenModel thirdpartytokenModel) {
+            this.thirdpartytokenModel = thirdpartytokenModel;
             return this;
         }
 
@@ -515,7 +516,7 @@ public final class TeslaFleetManagementApiClient implements Configuration {
             httpClient = new OkClient(httpClientConfig.getConfiguration(), compatibilityFactory);
 
             return new TeslaFleetManagementApiClient(environment, httpClient, httpClientConfig,
-                    loggingConfig, bearerAuthModel, oauth2Model, httpCallback);
+                    loggingConfig, bearerAuthModel, thirdpartytokenModel, httpCallback);
         }
     }
 }

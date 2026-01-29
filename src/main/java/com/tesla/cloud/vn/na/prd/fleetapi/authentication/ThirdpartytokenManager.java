@@ -10,7 +10,7 @@ import com.tesla.cloud.vn.na.prd.fleetapi.ApiHelper;
 import com.tesla.cloud.vn.na.prd.fleetapi.Server;
 import com.tesla.cloud.vn.na.prd.fleetapi.controllers.OAuthAuthorizationController;
 import com.tesla.cloud.vn.na.prd.fleetapi.exceptions.ApiException;
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeOauth2;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeThirdpartytoken;
 import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
 import io.apimatic.core.GlobalConfiguration;
 import io.apimatic.core.authentication.HeaderAuth;
@@ -28,7 +28,7 @@ import java.util.concurrent.CompletableFuture;
 /**
  * Utility class for OAuth 2 authorization and token management.
  */
-public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
+public class ThirdpartytokenManager extends HeaderAuth implements ThirdpartytokenCredentials {
 
     /**
      * Private instance of OAuth 2 API controller.
@@ -43,12 +43,12 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
     /**
      * Private instance of the auth model containing the auth credentials.
      */
-    private Oauth2Model authModel;
+    private ThirdpartytokenModel authModel;
 
     /**
      * Constructor.
      */
-    public Oauth2Manager(Oauth2Model authModel) {
+    public ThirdpartytokenManager(ThirdpartytokenModel authModel) {
         super(Collections.singletonMap("Authorization",
                 getAuthorizationHeader(authModel.getOAuthToken())));
         this.authModel = authModel;
@@ -97,10 +97,10 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
     }
 
     /**
-     * List of OAuthScopeOauth2 value for oAuthScopes.
+     * List of OAuthScopeThirdpartytoken value for oAuthScopes.
      * @return oAuthScopes
      */
-    public List<OAuthScopeOauth2> getOAuthScopes() {
+    public List<OAuthScopeThirdpartytoken> getOAuthScopes() {
         return authModel.getOAuthScopes();
     }
 
@@ -110,11 +110,11 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
      * @param oAuthClientSecret String value for credentials.
      * @param oAuthRedirectUri String value for credentials.
      * @param oAuthToken OAuthToken value for credentials.
-     * @param oAuthScopes List of OAuthScopeOauth2 value for credentials.
+     * @param oAuthScopes List of OAuthScopeThirdpartytoken value for credentials.
      * @return true if credentials matched.
      */
     public boolean equals(String oAuthClientId, String oAuthClientSecret, String oAuthRedirectUri,
-            OAuthToken oAuthToken, List<OAuthScopeOauth2> oAuthScopes) {
+            OAuthToken oAuthToken, List<OAuthScopeThirdpartytoken> oAuthScopes) {
         return oAuthClientId.equals(getOAuthClientId())
                 && oAuthClientSecret.equals(getOAuthClientSecret())
                 && oAuthRedirectUri.equals(getOAuthRedirectUri())
@@ -127,14 +127,15 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
     }
 
     /**
-     * Converts this Oauth2Manager into string format.
+     * Converts this ThirdpartytokenManager into string format.
      * @return String representation of this class
      */
     @Override
     public String toString() {
-        return "Oauth2Manager [" + "oAuthClientId=" + getOAuthClientId() + ", oAuthClientSecret="
-                + getOAuthClientSecret() + ", oAuthRedirectUri=" + getOAuthRedirectUri()
-                + ", oAuthToken=" + getOAuthToken() + ", oAuthScopes=" + getOAuthScopes() + "]";
+        return "ThirdpartytokenManager [" + "oAuthClientId=" + getOAuthClientId()
+                + ", oAuthClientSecret=" + getOAuthClientSecret() + ", oAuthRedirectUri="
+                + getOAuthRedirectUri() + ", oAuthToken=" + getOAuthToken() + ", oAuthScopes="
+                + getOAuthScopes() + "]";
     }
 
     /**
@@ -199,7 +200,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
             final Map<String, Object> additionalParameters) {
         final Map<String, Object> aparams =
                 additionalParameters == null ? new HashMap<String, Object>() : additionalParameters;
-        return oAuthApi.requestTokenOauth2Async(
+        return oAuthApi.requestTokenThirdpartytokenAsync(
             getBasicAuthForClient(),
             authorizationCode,
             getOAuthRedirectUri(),
@@ -230,7 +231,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
             throws ApiException, IOException {
         final Map<String, Object> aparams =
                 additionalParameters == null ? new HashMap<String, Object>() : additionalParameters;
-        OAuthToken token = oAuthApi.requestTokenOauth2(
+        OAuthToken token = oAuthApi.requestTokenThirdpartytoken(
             getBasicAuthForClient(),
             authorizationCode,
             getOAuthRedirectUri(),
@@ -260,7 +261,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
 
         final Map<String, Object> aparams =
                 additionalParameters == null ? new HashMap<String, Object>() : additionalParameters;
-        return oAuthApi.refreshTokenOauth2Async(
+        return oAuthApi.refreshTokenThirdpartytokenAsync(
             getBasicAuthForClient(),
             getOAuthToken().getRefreshToken(),
             stringJoin(getOAuthScopes(), " "),
@@ -284,7 +285,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
             throws ApiException, IOException {
         final Map<String, Object> aparams =
                 additionalParameters == null ? new HashMap<String, Object>() : additionalParameters;
-        OAuthToken token = oAuthApi.refreshTokenOauth2(
+        OAuthToken token = oAuthApi.refreshTokenThirdpartytoken(
             getBasicAuthForClient(),
             getOAuthToken().getRefreshToken(),
             stringJoin(getOAuthScopes(), " "),
@@ -384,7 +385,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
             return null;
         }
 
-        return "Oauth2 - " + errorMessage;
+        return "Thirdpartytoken - " + errorMessage;
     }
 
 }

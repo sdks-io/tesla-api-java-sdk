@@ -6,25 +6,26 @@
 
 package com.tesla.cloud.vn.na.prd.fleetapi.authentication;
 
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeOauth2;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeThirdpartytoken;
 import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
 import java.util.List;
 
 /**
  * A data class for OAuth 2 Authorization Code Grant credentials.
  */
-public class Oauth2Model {
+public class ThirdpartytokenModel {
     private String oAuthClientId;
     private String oAuthClientSecret;
     private String oAuthRedirectUri;
     private OAuthToken oAuthToken;
-    private List<OAuthScopeOauth2> oAuthScopes;
+    private List<OAuthScopeThirdpartytoken> oAuthScopes;
 
     /**
-     * A Constructor for Oauth2Model.
+     * A Constructor for ThirdpartytokenModel.
      */
-    private Oauth2Model(String oAuthClientId, String oAuthClientSecret, String oAuthRedirectUri,
-            OAuthToken oAuthToken, List<OAuthScopeOauth2> oAuthScopes) {
+    private ThirdpartytokenModel(String oAuthClientId, String oAuthClientSecret,
+            String oAuthRedirectUri, OAuthToken oAuthToken,
+            List<OAuthScopeThirdpartytoken> oAuthScopes) {
         this.oAuthClientId = oAuthClientId;
         this.oAuthClientSecret = oAuthClientSecret;
         this.oAuthRedirectUri = oAuthRedirectUri;
@@ -68,14 +69,14 @@ public class Oauth2Model {
      * Getter for oAuthScopes.
      * @return oAuthScopes The value of OAuthScopes.
      */
-    public List<OAuthScopeOauth2> getOAuthScopes() {
+    public List<OAuthScopeThirdpartytoken> getOAuthScopes() {
         return this.oAuthScopes;
     }
 
     /**
-     * Builds a new {@link Oauth2Model.Builder} object.
+     * Builds a new {@link ThirdpartytokenModel.Builder} object.
      * Creates the instance with the state of the current auth model.
-     * @return a new {@link Oauth2Model.Builder} object.
+     * @return a new {@link ThirdpartytokenModel.Builder} object.
      */
     public Builder toBuilder() {
         return new Builder(getOAuthClientId(), getOAuthClientSecret(), getOAuthRedirectUri())
@@ -91,7 +92,7 @@ public class Oauth2Model {
         private String oAuthClientSecret;
         private String oAuthRedirectUri;
         private OAuthToken oAuthToken;
-        private List<OAuthScopeOauth2> oAuthScopes;
+        private List<OAuthScopeThirdpartytoken> oAuthScopes;
 
         /**
          * The constructor with required auth credentials.
@@ -174,18 +175,18 @@ public class Oauth2Model {
          * @param oAuthScopes The value of OAuthScopes.
          * @return Builder The current instance of Builder.
          */
-        public Builder oAuthScopes(List<OAuthScopeOauth2> oAuthScopes) {
+        public Builder oAuthScopes(List<OAuthScopeThirdpartytoken> oAuthScopes) {
             this.oAuthScopes = oAuthScopes;
             return this;
         }
 
         /**
-         * Builds the instance of Oauth2Model using the provided credentials.
-         * @return The instance of Oauth2Model.
+         * Builds the instance of ThirdpartytokenModel using the provided credentials.
+         * @return The instance of ThirdpartytokenModel.
          */
-        public Oauth2Model build() {
-            return new Oauth2Model(oAuthClientId, oAuthClientSecret, oAuthRedirectUri, oAuthToken,
-                    oAuthScopes);
+        public ThirdpartytokenModel build() {
+            return new ThirdpartytokenModel(oAuthClientId, oAuthClientSecret, oAuthRedirectUri,
+                    oAuthToken, oAuthScopes);
         }
     }
 }

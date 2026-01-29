@@ -7,7 +7,7 @@
 package com.tesla.cloud.vn.na.prd.fleetapi.authentication;
 
 import com.tesla.cloud.vn.na.prd.fleetapi.exceptions.ApiException;
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeOauth2;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeThirdpartytoken;
 import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
 import java.io.IOException;
 import java.util.List;
@@ -17,7 +17,7 @@ import java.util.concurrent.CompletableFuture;
 /**
  * Interface for Authorization Code OAuth 2.
  */
-public interface Oauth2Credentials {
+public interface ThirdpartytokenCredentials {
 
     /**
      * String value for oAuthClientId.
@@ -44,10 +44,10 @@ public interface Oauth2Credentials {
     OAuthToken getOAuthToken();
 
     /**
-     * List of OAuthScopeOauth2 value for oAuthScopes.
+     * List of OAuthScopeThirdpartytoken value for oAuthScopes.
      * @return oAuthScopes
      */
-    List<OAuthScopeOauth2> getOAuthScopes();
+    List<OAuthScopeThirdpartytoken> getOAuthScopes();
 
     /**
      * Checks if provided credentials matched with existing ones.
@@ -55,11 +55,11 @@ public interface Oauth2Credentials {
      * @param oAuthClientSecret String value for credentials.
      * @param oAuthRedirectUri String value for credentials.
      * @param oAuthToken OAuthToken value for credentials.
-     * @param oAuthScopes List of OAuthScopeOauth2 value for credentials.
+     * @param oAuthScopes List of OAuthScopeThirdpartytoken value for credentials.
      * @return true if credentials matched.
      */
     boolean equals(String oAuthClientId, String oAuthClientSecret, String oAuthRedirectUri,
-            OAuthToken oAuthToken, List<OAuthScopeOauth2> oAuthScopes);
+            OAuthToken oAuthToken, List<OAuthScopeThirdpartytoken> oAuthScopes);
 
     /**
      * Build an authorization URL for taking the user's consent to access data.

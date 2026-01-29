@@ -14,9 +14,9 @@ import java.util.TreeMap;
 
 
 /**
- * OAuthScopeOauth2 to be used.
+ * OAuthScopeThirdpartytoken to be used.
  */
-public enum OAuthScopeOauth2 {
+public enum OAuthScopeThirdpartytoken {
     /**
      * Allow Tesla customers to sign in to the application with their Tesla credentials.
      */
@@ -73,7 +73,7 @@ public enum OAuthScopeOauth2 {
     ENTERPRISE_MANAGEMENT;
 
 
-    private static TreeMap<String, OAuthScopeOauth2> valueMap = new TreeMap<>();
+    private static TreeMap<String, OAuthScopeThirdpartytoken> valueMap = new TreeMap<>();
     private String value;
 
     static {
@@ -109,8 +109,8 @@ public enum OAuthScopeOauth2 {
      * @throws IOException when provided value is not mapped to any enum member.
      */
     @JsonCreator
-    public static OAuthScopeOauth2 constructFromString(String toConvert) throws IOException {
-        OAuthScopeOauth2 enumValue = fromString(toConvert);
+    public static OAuthScopeThirdpartytoken constructFromString(String toConvert) throws IOException {
+        OAuthScopeThirdpartytoken enumValue = fromString(toConvert);
         if (enumValue == null) {
             throw new IOException("Unable to create enum instance with value: " + toConvert);
         }
@@ -122,7 +122,7 @@ public enum OAuthScopeOauth2 {
      * @param toConvert String value to get enum member.
      * @return The enum member against the given string value.
      */
-    public static OAuthScopeOauth2 fromString(String toConvert) {
+    public static OAuthScopeThirdpartytoken fromString(String toConvert) {
         return valueMap.get(toConvert);
     }
 
@@ -144,16 +144,16 @@ public enum OAuthScopeOauth2 {
     }
 
     /**
-     * Convert list of OAuthScopeOauth2 values to list of string values.
-     * @param toConvert The list of OAuthScopeOauth2 values to convert.
+     * Convert list of OAuthScopeThirdpartytoken values to list of string values.
+     * @param toConvert The list of OAuthScopeThirdpartytoken values to convert.
      * @return List of representative string values.
      */
-    public static List<String> toValue(List<OAuthScopeOauth2> toConvert) {
+    public static List<String> toValue(List<OAuthScopeThirdpartytoken> toConvert) {
         if (toConvert == null) {
             return null;
         }
         List<String> convertedValues = new ArrayList<>();
-        for (OAuthScopeOauth2 enumValue : toConvert) {
+        for (OAuthScopeThirdpartytoken enumValue : toConvert) {
             convertedValues.add(enumValue.value);
         }
         return convertedValues;

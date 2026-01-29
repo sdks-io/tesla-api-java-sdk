@@ -3,7 +3,7 @@
 
 
 
-Documentation for accessing and setting credentials for oauth2.
+Documentation for accessing and setting credentials for thirdpartytoken.
 
 ## Auth Credentials
 
@@ -13,11 +13,11 @@ Documentation for accessing and setting credentials for oauth2.
 | OAuthClientSecret | `String` | OAuth 2 Client Secret | `oAuthClientSecret` | `getOAuthClientSecret()` |
 | OAuthRedirectUri | `String` | OAuth 2 Redirection endpoint or Callback Uri | `oAuthRedirectUri` | `getOAuthRedirectUri()` |
 | OAuthToken | `OAuthToken` | Object for storing information about the OAuth token | `oAuthToken` | `getOAuthToken()` |
-| OAuthScopes | `List<OAuthScopeOauth2>` | List of scopes that apply to the OAuth token | `oAuthScopes` | `getOAuthScopes()` |
+| OAuthScopes | `List<OAuthScopeThirdpartytoken>` | List of scopes that apply to the OAuth token | `oAuthScopes` | `getOAuthScopes()` |
 
 
 
-**Note:** Auth credentials can be set using `oauth2Credentials` in the client builder and accessed through `getOauth2Credentials` method in the client instance.
+**Note:** Auth credentials can be set using `thirdpartytokenCredentials` in the client builder and accessed through `getThirdpartytokenCredentials` method in the client instance.
 
 ## Usage Example
 
@@ -27,9 +27,9 @@ You must initialize the client with *OAuth 2.0 Authorization Code Grant* credent
 
 ```java
 import com.tesla.cloud.vn.na.prd.fleetapi.TeslaFleetManagementApiClient;
-import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Model;
+import com.tesla.cloud.vn.na.prd.fleetapi.authentication.ThirdpartytokenModel;
 import com.tesla.cloud.vn.na.prd.fleetapi.exceptions.ApiException;
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeOauth2;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeThirdpartytoken;
 import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
 import java.io.IOException;
 import java.util.Arrays;
@@ -37,14 +37,14 @@ import java.util.Arrays;
 public class Program {
     public static void main(String[] args) {
         TeslaFleetManagementApiClient client = new TeslaFleetManagementApiClient.Builder()
-            .oauth2Credentials(new Oauth2Model.Builder(
+            .thirdpartytokenCredentials(new ThirdpartytokenModel.Builder(
                     "OAuthClientId",
                     "OAuthClientSecret",
                     "OAuthRedirectUri"
                 )
                 .oAuthScopes(Arrays.asList(
-                        OAuthScopeOauth2.OPENID,
-                        OAuthScopeOauth2.OFFLINE_ACCESS
+                        OAuthScopeThirdpartytoken.OPENID,
+                        OAuthScopeThirdpartytoken.OFFLINE_ACCESS
                     ))
                 .build())
             .build();
@@ -61,7 +61,7 @@ Your application must obtain user authorization before it can execute an endpoin
 To obtain user's consent, you must redirect the user to the authorization page.The `buildAuthorizationUrl()` method creates the URL to the authorization page. You must have initialized the client with scopes for which you need permission to access.
 
 ```java
-String authUrl = client.getOauth2().buildAuthorizationUrl(); // build auth url
+String authUrl = client.getThirdpartytoken().buildAuthorizationUrl(); // build auth url
 httpServletResponse.sendRedirect(authUrl); // show user the auth page in a browser or by redirection
 ```
 
@@ -88,10 +88,10 @@ After the server receives the code, it can exchange this for an *access token*. 
 ```java
 try {
     String authorizationCode = "Replace me with actual authorization code";
-    OAuthToken token = client.getOauth2Credentials().fetchToken(authorizationCode);
+    OAuthToken token = client.getThirdpartytokenCredentials().fetchToken(authorizationCode);
     // re-instantiate the client with oauth token
     client = client.newBuilder()
-            .oauth2Credentials(client.getOauth2Model().toBuilder()
+            .thirdpartytokenCredentials(client.getThirdpartytokenModel().toBuilder()
                     .oAuthToken(token)
                     .build())
             .build();
@@ -102,7 +102,7 @@ try {
 
 ### Scopes
 
-Scopes enable your application to only request access to the resources it needs while enabling users to control the amount of access they grant to your application. Available scopes are defined in the [`OAuthScopeOauth2`](../../doc/models/o-auth-scope-oauth-2.md) enumeration.
+Scopes enable your application to only request access to the resources it needs while enabling users to control the amount of access they grant to your application. Available scopes are defined in the [`OAuthScopeThirdpartytoken`](../../doc/models/o-auth-scope-thirdpartytoken.md) enumeration.
 
 | Scope Name | Description |
 |  --- | --- |
@@ -123,12 +123,12 @@ Scopes enable your application to only request access to the resources it needs 
 An access token may expire after sometime. To extend its lifetime, you must refresh the token.
 
 ```java
-if (client.getOauth2Credentials().isTokenExpired()) {
+if (client.getThirdpartytokenCredentials().isTokenExpired()) {
     try {
-        OAuthToken token = client.getOauth2Credentials().refreshToken();
+        OAuthToken token = client.getThirdpartytokenCredentials().refreshToken();
         // re-instantiate the client with oauth token
         client = client.newBuilder()
-                .oauth2Credentials(client.getOauth2Model().toBuilder()
+                .thirdpartytokenCredentials(client.getThirdpartytokenModel().toBuilder()
                         .oAuthToken(token)
                         .build())
                 .build();
@@ -146,7 +146,7 @@ It is recommended that you store the access token for reuse.
 
 ```java
 // store token
-httpSession.setAttribute("access_token", client.getOauth2Credentials().getOAuthToken());
+httpSession.setAttribute("access_token", client.getThirdpartytokenCredentials().getOAuthToken());
 ```
 
 ### Creating a client from a stored token
@@ -159,7 +159,7 @@ OAuthToken token = (OAuthToken) httpSession.getAttribute("access_token");
 
 // re-instantiate the client with oauth token
 client = client.newBuilder()
-        .oauth2Credentials(client.getOauth2Model().toBuilder()
+        .thirdpartytokenCredentials(client.getThirdpartytokenModel().toBuilder()
                 .oAuthToken(token)
                 .build())
         .build();
@@ -179,7 +179,7 @@ Now that an access token is set, `/callapi` route can use the client to make aut
 package com.example;
 
 import com.tesla.cloud.vn.na.prd.fleetapi.TeslaFleetManagementApiClient;
-import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Model;
+import com.tesla.cloud.vn.na.prd.fleetapi.authentication.ThirdpartytokenModel;
 import com.tesla.cloud.vn.na.prd.fleetapi.http.client.LoggingConfiguration.Level;
 import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScope;
 import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
@@ -198,14 +198,14 @@ public class MainController {
 
     public MainController() {
         client = new TeslaFleetManagementApiClient.Builder()
-            .oauth2Credentials(new Oauth2Model.Builder(
+            .thirdpartytokenCredentials(new ThirdpartytokenModel.Builder(
                     "OAuthClientId",
                     "OAuthClientSecret",
                     "OAuthRedirectUri"
                 )
                 .oAuthScopes(Arrays.asList(
-                        OAuthScopeOauth2.OPENID,
-                        OAuthScopeOauth2.OFFLINE_ACCESS
+                        OAuthScopeThirdpartytoken.OPENID,
+                        OAuthScopeThirdpartytoken.OFFLINE_ACCESS
                     ))
                 .build())
             .build();
@@ -221,19 +221,19 @@ public class MainController {
 
         synchronized (client) {
             client = client.newBuilder()
-                    .oauth2Credentials(client.getOauth2Model().toBuilder()
+                    .thirdpartytokenCredentials(client.getThirdpartytokenModel().toBuilder()
                             .oAuthToken((OAuthToken) session.getAttribute("access_token"))
                             .build())
                     .build();
 
             // refresh the token if it is expired
-            if(client.getOauth2Credentials().isTokenExpired()) {
+            if(client.getThirdpartytokenCredentials().isTokenExpired()) {
                 try {
-                    OAuthToken token = client.getOauth2Credentials().refreshToken();
+                    OAuthToken token = client.getThirdpartytokenCredentials().refreshToken();
                     session.setAttribute("access_token", token);
                     // re-instantiate the client with oauth token
                     client = client.newBuilder()
-                            .oauth2Credentials(client.getOauth2Model().toBuilder()
+                            .thirdpartytokenCredentials(client.getThirdpartytokenModel().toBuilder()
                                     .oAuthToken(token)
                                     .build())
                             .build();
@@ -255,7 +255,7 @@ public class MainController {
             String authUrl;
             
             synchronized (client) {
-                authUrl = client.getOauth2Credentials().buildAuthorizationUrl();
+                authUrl = client.getThirdpartytokenCredentials().buildAuthorizationUrl();
             }
             
             // if authorization code is absent, redirect to authorization page
@@ -264,10 +264,10 @@ public class MainController {
             OAuthToken token;
             
             synchronized (client) {
-                token = client.getOauth2Credentials().fetchToken(code);
+                token = client.getThirdpartytokenCredentials().fetchToken(code);
                 // re-instantiate the client with oauth token
                 client = client.newBuilder()
-                        .oauth2Credentials(client.getOauth2Model().toBuilder()
+                        .thirdpartytokenCredentials(client.getThirdpartytokenModel().toBuilder()
                                 .oAuthToken(token)
                                 .build())
                         .build();

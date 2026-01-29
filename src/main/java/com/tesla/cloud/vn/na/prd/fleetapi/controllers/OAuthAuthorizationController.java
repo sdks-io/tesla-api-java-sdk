@@ -45,12 +45,12 @@ public final class OAuthAuthorizationController extends BaseController {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<OAuthToken> requestTokenOauth2(
+    public ApiResponse<OAuthToken> requestTokenThirdpartytoken(
             final String authorization,
             final String code,
             final String redirectUri,
             final Map<String, Object> fieldParameters) throws ApiException, IOException {
-        return prepareRequestTokenOauth2Request(authorization, code, redirectUri,
+        return prepareRequestTokenThirdpartytokenRequest(authorization, code, redirectUri,
                 fieldParameters).execute();
     }
 
@@ -62,13 +62,13 @@ public final class OAuthAuthorizationController extends BaseController {
      * @param    fieldParameters    Additional optional form parameters are supported by this endpoint
      * @return    Returns the OAuthToken wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<OAuthToken>> requestTokenOauth2Async(
+    public CompletableFuture<ApiResponse<OAuthToken>> requestTokenThirdpartytokenAsync(
             final String authorization,
             final String code,
             final String redirectUri,
             final Map<String, Object> fieldParameters) {
         try {
-            return prepareRequestTokenOauth2Request(authorization, code, redirectUri,
+            return prepareRequestTokenThirdpartytokenRequest(authorization, code, redirectUri,
             fieldParameters).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -76,9 +76,9 @@ public final class OAuthAuthorizationController extends BaseController {
     }
 
     /**
-     * Builds the ApiCall object for requestTokenOauth2.
+     * Builds the ApiCall object for requestTokenThirdpartytoken.
      */
-    private ApiCall<ApiResponse<OAuthToken>, ApiException> prepareRequestTokenOauth2Request(
+    private ApiCall<ApiResponse<OAuthToken>, ApiException> prepareRequestTokenThirdpartytokenRequest(
             final String authorization,
             final String code,
             final String redirectUri,
@@ -124,12 +124,12 @@ public final class OAuthAuthorizationController extends BaseController {
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<OAuthToken> refreshTokenOauth2(
+    public ApiResponse<OAuthToken> refreshTokenThirdpartytoken(
             final String authorization,
             final String refreshToken,
             final String scope,
             final Map<String, Object> fieldParameters) throws ApiException, IOException {
-        return prepareRefreshTokenOauth2Request(authorization, refreshToken, scope,
+        return prepareRefreshTokenThirdpartytokenRequest(authorization, refreshToken, scope,
                 fieldParameters).execute();
     }
 
@@ -141,13 +141,13 @@ public final class OAuthAuthorizationController extends BaseController {
      * @param    fieldParameters    Additional optional form parameters are supported by this endpoint
      * @return    Returns the OAuthToken wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<OAuthToken>> refreshTokenOauth2Async(
+    public CompletableFuture<ApiResponse<OAuthToken>> refreshTokenThirdpartytokenAsync(
             final String authorization,
             final String refreshToken,
             final String scope,
             final Map<String, Object> fieldParameters) {
         try {
-            return prepareRefreshTokenOauth2Request(authorization, refreshToken, scope,
+            return prepareRefreshTokenThirdpartytokenRequest(authorization, refreshToken, scope,
             fieldParameters).executeAsync();
         } catch (Exception e) {
             throw new CompletionException(e);
@@ -155,9 +155,9 @@ public final class OAuthAuthorizationController extends BaseController {
     }
 
     /**
-     * Builds the ApiCall object for refreshTokenOauth2.
+     * Builds the ApiCall object for refreshTokenThirdpartytoken.
      */
-    private ApiCall<ApiResponse<OAuthToken>, ApiException> prepareRefreshTokenOauth2Request(
+    private ApiCall<ApiResponse<OAuthToken>, ApiException> prepareRefreshTokenThirdpartytokenRequest(
             final String authorization,
             final String refreshToken,
             final String scope,

@@ -77,7 +77,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -128,7 +128,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -179,7 +179,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -230,7 +230,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -281,7 +281,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -332,7 +332,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -383,7 +383,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -434,7 +434,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -478,7 +478,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -529,7 +529,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -580,7 +580,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.DELETE))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -631,7 +631,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -682,7 +682,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -741,7 +741,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -790,7 +790,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -843,7 +843,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -896,7 +896,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -947,7 +947,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -998,7 +998,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.DELETE))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1051,7 +1051,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1102,7 +1102,7 @@ public final class VehiclesController extends BaseController {
                         .withAuth(auth -> auth
                                 .and(andAuth -> andAuth
                                         .add("bearerAuth")
-                                        .add("oauth2")))
+                                        .add("thirdpartytoken")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)

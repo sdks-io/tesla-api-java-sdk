@@ -8,8 +8,8 @@ package com.tesla.cloud.vn.na.prd.fleetapi;
 
 import com.tesla.cloud.vn.na.prd.fleetapi.authentication.BearerAuthCredentials;
 import com.tesla.cloud.vn.na.prd.fleetapi.authentication.BearerAuthModel;
-import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Credentials;
-import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Model;
+import com.tesla.cloud.vn.na.prd.fleetapi.authentication.ThirdpartytokenCredentials;
+import com.tesla.cloud.vn.na.prd.fleetapi.authentication.ThirdpartytokenModel;
 import com.tesla.cloud.vn.na.prd.fleetapi.http.client.ReadonlyHttpClientConfiguration;
 import com.tesla.cloud.vn.na.prd.fleetapi.logging.configuration.ReadonlyLoggingConfiguration;
 
@@ -61,16 +61,16 @@ public interface Configuration {
     BearerAuthModel getBearerAuthModel();
 
     /**
-     * The credentials to use with Oauth2.
-     * @return oauth2Credentials
+     * The credentials to use with Thirdpartytoken.
+     * @return thirdpartytokenCredentials
      */
-    Oauth2Credentials getOauth2Credentials();
+    ThirdpartytokenCredentials getThirdpartytokenCredentials();
 
     /**
-     * The auth credential model for Oauth2.
-     * @return the instance of Oauth2Model
+     * The auth credential model for Thirdpartytoken.
+     * @return the instance of ThirdpartytokenModel
      */
-    Oauth2Model getOauth2Model();
+    ThirdpartytokenModel getThirdpartytokenModel();
 
     /**
      * Get base URI by current environment.
