@@ -9,10 +9,11 @@ Documentation for accessing and setting credentials for oauth2.
 
 | Name | Type | Description | Setter | Getter |
 |  --- | --- | --- | --- | --- |
-| OAuthClientId | `String` | OAuth 2 Client ID | `oauthClientId` | `getOauthClientId()` |
-| OAuthClientSecret | `String` | OAuth 2 Client Secret | `oauthClientSecret` | `getOauthClientSecret()` |
-| OAuthRedirectUri | `String` | OAuth 2 Redirection endpoint or Callback Uri | `oauthRedirectUri` | `getOauthRedirectUri()` |
-| OAuthToken | `OauthToken` | Object for storing information about the OAuth token | `oauthToken` | `getOauthToken()` |
+| OAuthClientId | `String` | OAuth 2 Client ID | `oAuthClientId` | `getOAuthClientId()` |
+| OAuthClientSecret | `String` | OAuth 2 Client Secret | `oAuthClientSecret` | `getOAuthClientSecret()` |
+| OAuthRedirectUri | `String` | OAuth 2 Redirection endpoint or Callback Uri | `oAuthRedirectUri` | `getOAuthRedirectUri()` |
+| OAuthToken | `OAuthToken` | Object for storing information about the OAuth token | `oAuthToken` | `getOAuthToken()` |
+| OAuthScopes | `List<OAuthScopeOauth2>` | List of scopes that apply to the OAuth token | `oAuthScopes` | `getOAuthScopes()` |
 
 
 
@@ -28,8 +29,10 @@ You must initialize the client with *OAuth 2.0 Authorization Code Grant* credent
 import com.tesla.cloud.vn.na.prd.fleetapi.TeslaFleetManagementApiClient;
 import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Model;
 import com.tesla.cloud.vn.na.prd.fleetapi.exceptions.ApiException;
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OauthToken;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeOauth2;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
 import java.io.IOException;
+import java.util.Arrays;
 
 public class Program {
     public static void main(String[] args) {
@@ -39,6 +42,10 @@ public class Program {
                     "OAuthClientSecret",
                     "OAuthRedirectUri"
                 )
+                .oAuthScopes(Arrays.asList(
+                        OAuthScopeOauth2.OPENID,
+                        OAuthScopeOauth2.OFFLINE_ACCESS
+                    ))
                 .build())
             .build();
     }
@@ -51,7 +58,7 @@ Your application must obtain user authorization before it can execute an endpoin
 
 ### 2\. Obtain user consent
 
-To obtain user's consent, you must redirect the user to the authorization page.The `buildAuthorizationUrl()` method creates the URL to the authorization page.
+To obtain user's consent, you must redirect the user to the authorization page.The `buildAuthorizationUrl()` method creates the URL to the authorization page. You must have initialized the client with scopes for which you need permission to access.
 
 ```java
 String authUrl = client.getOauth2().buildAuthorizationUrl(); // build auth url
@@ -85,13 +92,31 @@ try {
     // re-instantiate the client with oauth token
     client = client.newBuilder()
             .oauth2Credentials(client.getOauth2Model().toBuilder()
-                    .oauthToken(token)
+                    .oAuthToken(token)
                     .build())
             .build();
 } catch (Throwable e) {
     // TODO Handle exception
 }
 ```
+
+### Scopes
+
+Scopes enable your application to only request access to the resources it needs while enabling users to control the amount of access they grant to your application. Available scopes are defined in the [`OAuthScopeOauth2`](../../doc/models/o-auth-scope-oauth-2.md) enumeration.
+
+| Scope Name | Description |
+|  --- | --- |
+| `OPENID` | Allow Tesla customers to sign in to the application with their Tesla credentials. |
+| `OFFLINE_ACCESS` | Allow getting a refresh token without needing user to log in again. |
+| `USER_DATA` | Contact information, home address, profile picture, and referral information. |
+| `VEHICLE_DEVICE_DATA` | Allow access to your vehicle’s live data, service history, service scheduling data, service communications, eligible upgrades, nearby Superchargers and ownership details. |
+| `VEHICLE_LOCATION` | Allow access to vehicle location information, including precise and coarse location data. |
+| `VEHICLE_CMDS` | Commands like add/remove driver, access Live Camera, unlock, wake up, remote start, and schedule software updates. |
+| `VEHICLE_CHARGING_CMDS` | Vehicle charging history, billed amount, charging location, and commands to schedule, start, or stop charging. |
+| `VEHICLE_SPECS` | Access detailed vehicle specifications. Partner tokens only; usable without owner authorization. |
+| `ENERGY_DEVICE_DATA` | Energy live status, site info, backup history, energy history, and charge history. |
+| `ENERGY_CMDS` | Update energy settings like backup reserve percent, operation mode, and storm mode. |
+| `ENTERPRISE_MANAGEMENT` | Allow access to enterprise management functions for businesses. |
 
 ### Refreshing the token
 
@@ -104,7 +129,7 @@ if (client.getOauth2Credentials().isTokenExpired()) {
         // re-instantiate the client with oauth token
         client = client.newBuilder()
                 .oauth2Credentials(client.getOauth2Model().toBuilder()
-                        .oauthToken(token)
+                        .oAuthToken(token)
                         .build())
                 .build();
     } catch (Throwable e) {
@@ -121,7 +146,7 @@ It is recommended that you store the access token for reuse.
 
 ```java
 // store token
-httpSession.setAttribute("access_token", client.getOauth2Credentials().getOauthToken());
+httpSession.setAttribute("access_token", client.getOauth2Credentials().getOAuthToken());
 ```
 
 ### Creating a client from a stored token
@@ -130,12 +155,12 @@ To authorize a client using a stored access token, just set the access token in 
 
 ```java
 // load token later...
-OauthToken token = (OauthToken) httpSession.getAttribute("access_token");
+OAuthToken token = (OAuthToken) httpSession.getAttribute("access_token");
 
 // re-instantiate the client with oauth token
 client = client.newBuilder()
         .oauth2Credentials(client.getOauth2Model().toBuilder()
-                .oauthToken(token)
+                .oAuthToken(token)
                 .build())
         .build();
 ```
@@ -156,9 +181,11 @@ package com.example;
 import com.tesla.cloud.vn.na.prd.fleetapi.TeslaFleetManagementApiClient;
 import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Model;
 import com.tesla.cloud.vn.na.prd.fleetapi.http.client.LoggingConfiguration.Level;
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OauthToken;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScope;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.Arrays;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -176,6 +203,10 @@ public class MainController {
                     "OAuthClientSecret",
                     "OAuthRedirectUri"
                 )
+                .oAuthScopes(Arrays.asList(
+                        OAuthScopeOauth2.OPENID,
+                        OAuthScopeOauth2.OFFLINE_ACCESS
+                    ))
                 .build())
             .build();
     }
@@ -191,19 +222,19 @@ public class MainController {
         synchronized (client) {
             client = client.newBuilder()
                     .oauth2Credentials(client.getOauth2Model().toBuilder()
-                            .oauthToken((OauthToken) session.getAttribute("access_token"))
+                            .oAuthToken((OAuthToken) session.getAttribute("access_token"))
                             .build())
                     .build();
 
             // refresh the token if it is expired
             if(client.getOauth2Credentials().isTokenExpired()) {
                 try {
-                    OauthToken token = client.getOauth2Credentials().refreshToken();
+                    OAuthToken token = client.getOauth2Credentials().refreshToken();
                     session.setAttribute("access_token", token);
                     // re-instantiate the client with oauth token
                     client = client.newBuilder()
                             .oauth2Credentials(client.getOauth2Model().toBuilder()
-                                    .oauthToken(token)
+                                    .oAuthToken(token)
                                     .build())
                             .build();
                 } catch (Throwable e) {
@@ -230,14 +261,14 @@ public class MainController {
             // if authorization code is absent, redirect to authorization page
             response.sendRedirect(authUrl);
         } else {
-            OauthToken token;
+            OAuthToken token;
             
             synchronized (client) {
                 token = client.getOauth2Credentials().fetchToken(code);
                 // re-instantiate the client with oauth token
                 client = client.newBuilder()
                         .oauth2Credentials(client.getOauth2Model().toBuilder()
-                                .oauthToken(token)
+                                .oAuthToken(token)
                                 .build())
                         .build();
             }

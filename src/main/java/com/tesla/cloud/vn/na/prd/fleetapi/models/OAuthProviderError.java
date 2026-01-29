@@ -14,9 +14,9 @@ import java.util.TreeMap;
 
 
 /**
- * OauthProviderError to be used.
+ * OAuthProviderError to be used.
  */
-public enum OauthProviderError {
+public enum OAuthProviderError {
     /**
      * The request is missing a required parameter, includes an unsupported parameter value (other than grant type), repeats a parameter, includes multiple credentials, utilizes more than one mechanism for authenticating the client, or is otherwise malformed.
      */
@@ -48,7 +48,7 @@ public enum OauthProviderError {
     INVALID_SCOPE;
 
 
-    private static TreeMap<String, OauthProviderError> valueMap = new TreeMap<>();
+    private static TreeMap<String, OAuthProviderError> valueMap = new TreeMap<>();
     private String value;
 
     static {
@@ -74,8 +74,8 @@ public enum OauthProviderError {
      * @throws IOException when provided value is not mapped to any enum member.
      */
     @JsonCreator
-    public static OauthProviderError constructFromString(String toConvert) throws IOException {
-        OauthProviderError enumValue = fromString(toConvert);
+    public static OAuthProviderError constructFromString(String toConvert) throws IOException {
+        OAuthProviderError enumValue = fromString(toConvert);
         if (enumValue == null) {
             throw new IOException("Unable to create enum instance with value: " + toConvert);
         }
@@ -87,7 +87,7 @@ public enum OauthProviderError {
      * @param toConvert String value to get enum member.
      * @return The enum member against the given string value.
      */
-    public static OauthProviderError fromString(String toConvert) {
+    public static OAuthProviderError fromString(String toConvert) {
         return valueMap.get(toConvert);
     }
 
@@ -109,16 +109,16 @@ public enum OauthProviderError {
     }
 
     /**
-     * Convert list of OauthProviderError values to list of string values.
-     * @param toConvert The list of OauthProviderError values to convert.
+     * Convert list of OAuthProviderError values to list of string values.
+     * @param toConvert The list of OAuthProviderError values to convert.
      * @return List of representative string values.
      */
-    public static List<String> toValue(List<OauthProviderError> toConvert) {
+    public static List<String> toValue(List<OAuthProviderError> toConvert) {
         if (toConvert == null) {
             return null;
         }
         List<String> convertedValues = new ArrayList<>();
-        for (OauthProviderError enumValue : toConvert) {
+        for (OAuthProviderError enumValue : toConvert) {
             convertedValues.add(enumValue.value);
         }
         return convertedValues;

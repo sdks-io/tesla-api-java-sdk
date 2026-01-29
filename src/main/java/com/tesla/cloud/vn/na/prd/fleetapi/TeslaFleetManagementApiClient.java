@@ -14,9 +14,10 @@ import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Manager;
 import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Model;
 import com.tesla.cloud.vn.na.prd.fleetapi.controllers.ChargingController;
 import com.tesla.cloud.vn.na.prd.fleetapi.controllers.EnergyController;
-import com.tesla.cloud.vn.na.prd.fleetapi.controllers.OauthAuthorizationController;
+import com.tesla.cloud.vn.na.prd.fleetapi.controllers.OAuthAuthorizationController;
 import com.tesla.cloud.vn.na.prd.fleetapi.controllers.PartnerController;
 import com.tesla.cloud.vn.na.prd.fleetapi.controllers.UserController;
+import com.tesla.cloud.vn.na.prd.fleetapi.controllers.VehicleCommandsController;
 import com.tesla.cloud.vn.na.prd.fleetapi.controllers.VehiclesController;
 import com.tesla.cloud.vn.na.prd.fleetapi.http.client.HttpCallback;
 import com.tesla.cloud.vn.na.prd.fleetapi.http.client.HttpClientConfiguration;
@@ -49,11 +50,12 @@ public final class TeslaFleetManagementApiClient implements Configuration {
     private PartnerController partner;
     private UserController user;
     private VehiclesController vehicles;
-    private OauthAuthorizationController oauthAuthorization;
+    private VehicleCommandsController vehicleCommands;
+    private OAuthAuthorizationController oAuthAuthorization;
 
     private static final CompatibilityFactory compatibilityFactory = new CompatibilityFactoryImpl();
 
-    private static String userAgent = "Java SDK, Version: 1.0.1, on OS {os-info}";
+    private static String userAgent = "Java SDK, Version: 1.0.2, on OS {os-info}";
 
     /**
      * Current API environment.
@@ -139,7 +141,8 @@ public final class TeslaFleetManagementApiClient implements Configuration {
         partner = new PartnerController(globalConfig);
         user = new UserController(globalConfig);
         vehicles = new VehiclesController(globalConfig);
-        oauthAuthorization = new OauthAuthorizationController(globalConfig);
+        vehicleCommands = new VehicleCommandsController(globalConfig);
+        oAuthAuthorization = new OAuthAuthorizationController(globalConfig);
     }
 
     /**
@@ -190,11 +193,19 @@ public final class TeslaFleetManagementApiClient implements Configuration {
     }
 
     /**
-     * Get the instance of OauthAuthorizationController.
-     * @return oauthAuthorization
+     * Get the instance of VehicleCommandsController.
+     * @return vehicleCommands
      */
-    public OauthAuthorizationController getOauthAuthorizationController() {
-        return oauthAuthorization;
+    public VehicleCommandsController getVehicleCommandsController() {
+        return vehicleCommands;
+    }
+
+    /**
+     * Get the instance of OAuthAuthorizationController.
+     * @return oAuthAuthorization
+     */
+    public OAuthAuthorizationController getOAuthAuthorizationController() {
+        return oAuthAuthorization;
     }
 
     /**

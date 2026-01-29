@@ -9,10 +9,10 @@ package com.tesla.cloud.vn.na.prd.fleetapi.controllers;
 import com.tesla.cloud.vn.na.prd.fleetapi.ApiHelper;
 import com.tesla.cloud.vn.na.prd.fleetapi.Server;
 import com.tesla.cloud.vn.na.prd.fleetapi.exceptions.ApiException;
-import com.tesla.cloud.vn.na.prd.fleetapi.exceptions.OauthProviderException;
+import com.tesla.cloud.vn.na.prd.fleetapi.exceptions.OAuthProviderException;
 import com.tesla.cloud.vn.na.prd.fleetapi.http.request.HttpMethod;
 import com.tesla.cloud.vn.na.prd.fleetapi.http.response.ApiResponse;
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OauthToken;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
 import io.apimatic.core.ApiCall;
 import io.apimatic.core.ErrorCase;
 import io.apimatic.core.GlobalConfiguration;
@@ -25,13 +25,13 @@ import java.util.concurrent.CompletionException;
 /**
  * This class lists all the endpoints of the groups.
  */
-public final class OauthAuthorizationController extends BaseController {
+public final class OAuthAuthorizationController extends BaseController {
 
     /**
      * Initializes the controller.
      * @param globalConfig    Configurations added in client.
      */
-    public OauthAuthorizationController(GlobalConfiguration globalConfig) {
+    public OAuthAuthorizationController(GlobalConfiguration globalConfig) {
         super(globalConfig);
     }
 
@@ -41,11 +41,11 @@ public final class OauthAuthorizationController extends BaseController {
      * @param  code  Required parameter: Authorization Code
      * @param  redirectUri  Required parameter: Redirect Uri
      * @param    fieldParameters    Additional optional form parameters are supported by this endpoint
-     * @return    Returns the OauthToken wrapped in ApiResponse response from the API call
+     * @return    Returns the OAuthToken wrapped in ApiResponse response from the API call
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<OauthToken> requestTokenOauth2(
+    public ApiResponse<OAuthToken> requestTokenOauth2(
             final String authorization,
             final String code,
             final String redirectUri,
@@ -60,9 +60,9 @@ public final class OauthAuthorizationController extends BaseController {
      * @param  code  Required parameter: Authorization Code
      * @param  redirectUri  Required parameter: Redirect Uri
      * @param    fieldParameters    Additional optional form parameters are supported by this endpoint
-     * @return    Returns the OauthToken wrapped in ApiResponse response from the API call
+     * @return    Returns the OAuthToken wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<OauthToken>> requestTokenOauth2Async(
+    public CompletableFuture<ApiResponse<OAuthToken>> requestTokenOauth2Async(
             final String authorization,
             final String code,
             final String redirectUri,
@@ -78,12 +78,12 @@ public final class OauthAuthorizationController extends BaseController {
     /**
      * Builds the ApiCall object for requestTokenOauth2.
      */
-    private ApiCall<ApiResponse<OauthToken>, ApiException> prepareRequestTokenOauth2Request(
+    private ApiCall<ApiResponse<OAuthToken>, ApiException> prepareRequestTokenOauth2Request(
             final String authorization,
             final String code,
             final String redirectUri,
             final Map<String, Object> fieldParameters) {
-        return new ApiCall.Builder<ApiResponse<OauthToken>, ApiException>()
+        return new ApiCall.Builder<ApiResponse<OAuthToken>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.AUTH_SERVER.value())
@@ -102,14 +102,14 @@ public final class OauthAuthorizationController extends BaseController {
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
                         .apiResponseDeserializer(
-                                response -> ApiHelper.deserialize(response, OauthToken.class))
+                                response -> ApiHelper.deserialize(response, OAuthToken.class))
                         .nullify404(false)
                         .localErrorCase("400",
                                  ErrorCase.setReason("OAuth 2 provider returned an error.",
-                                (reason, context) -> new OauthProviderException(reason, context)))
+                                (reason, context) -> new OAuthProviderException(reason, context)))
                         .localErrorCase("401",
                                  ErrorCase.setReason("OAuth 2 provider says client authentication failed.",
-                                (reason, context) -> new OauthProviderException(reason, context)))
+                                (reason, context) -> new OAuthProviderException(reason, context)))
                         .globalErrorCase(GLOBAL_ERROR_CASES))
                 .build();
     }
@@ -120,11 +120,11 @@ public final class OauthAuthorizationController extends BaseController {
      * @param  refreshToken  Required parameter: Refresh token
      * @param  scope  Optional parameter: Requested scopes as a space-delimited list.
      * @param    fieldParameters    Additional optional form parameters are supported by this endpoint
-     * @return    Returns the OauthToken wrapped in ApiResponse response from the API call
+     * @return    Returns the OAuthToken wrapped in ApiResponse response from the API call
      * @throws    ApiException    Represents error response from the server.
      * @throws    IOException    Signals that an I/O exception of some sort has occurred.
      */
-    public ApiResponse<OauthToken> refreshTokenOauth2(
+    public ApiResponse<OAuthToken> refreshTokenOauth2(
             final String authorization,
             final String refreshToken,
             final String scope,
@@ -139,9 +139,9 @@ public final class OauthAuthorizationController extends BaseController {
      * @param  refreshToken  Required parameter: Refresh token
      * @param  scope  Optional parameter: Requested scopes as a space-delimited list.
      * @param    fieldParameters    Additional optional form parameters are supported by this endpoint
-     * @return    Returns the OauthToken wrapped in ApiResponse response from the API call
+     * @return    Returns the OAuthToken wrapped in ApiResponse response from the API call
      */
-    public CompletableFuture<ApiResponse<OauthToken>> refreshTokenOauth2Async(
+    public CompletableFuture<ApiResponse<OAuthToken>> refreshTokenOauth2Async(
             final String authorization,
             final String refreshToken,
             final String scope,
@@ -157,12 +157,12 @@ public final class OauthAuthorizationController extends BaseController {
     /**
      * Builds the ApiCall object for refreshTokenOauth2.
      */
-    private ApiCall<ApiResponse<OauthToken>, ApiException> prepareRefreshTokenOauth2Request(
+    private ApiCall<ApiResponse<OAuthToken>, ApiException> prepareRefreshTokenOauth2Request(
             final String authorization,
             final String refreshToken,
             final String scope,
             final Map<String, Object> fieldParameters) {
-        return new ApiCall.Builder<ApiResponse<OauthToken>, ApiException>()
+        return new ApiCall.Builder<ApiResponse<OAuthToken>, ApiException>()
                 .globalConfig(getGlobalConfiguration())
                 .requestBuilder(requestBuilder -> requestBuilder
                         .server(Server.AUTH_SERVER.value())
@@ -181,14 +181,14 @@ public final class OauthAuthorizationController extends BaseController {
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
                         .apiResponseDeserializer(
-                                response -> ApiHelper.deserialize(response, OauthToken.class))
+                                response -> ApiHelper.deserialize(response, OAuthToken.class))
                         .nullify404(false)
                         .localErrorCase("400",
                                  ErrorCase.setReason("OAuth 2 provider returned an error.",
-                                (reason, context) -> new OauthProviderException(reason, context)))
+                                (reason, context) -> new OAuthProviderException(reason, context)))
                         .localErrorCase("401",
                                  ErrorCase.setReason("OAuth 2 provider says client authentication failed.",
-                                (reason, context) -> new OauthProviderException(reason, context)))
+                                (reason, context) -> new OAuthProviderException(reason, context)))
                         .globalErrorCase(GLOBAL_ERROR_CASES))
                 .build();
     }

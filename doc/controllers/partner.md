@@ -12,17 +12,23 @@ PartnerController partnerController = client.getPartnerController();
 
 ## Methods
 
-* [Get VINs With Fleet Telemetry Errors](../../doc/controllers/partner.md#get-vins-with-fleet-telemetry-errors)
+* [Get Vins With Fleet Telemetry Errors](../../doc/controllers/partner.md#get-vins-with-fleet-telemetry-errors)
 * [Get Recent Fleet Telemetry Errors](../../doc/controllers/partner.md#get-recent-fleet-telemetry-errors)
 * [Get Public Key for a Domain](../../doc/controllers/partner.md#get-public-key-for-a-domain)
 * [Register a Partner Account](../../doc/controllers/partner.md#register-a-partner-account)
 
 
-# Get VINs With Fleet Telemetry Errors
+# Get Vins With Fleet Telemetry Errors
 
 ```java
 CompletableFuture<ApiResponse<BackupResponse>> getVinsWithFleetTelemetryErrorsAsync()
 ```
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -47,6 +53,12 @@ partnerController.getVinsWithFleetTelemetryErrorsAsync().thenAccept(result -> {
 ```java
 CompletableFuture<ApiResponse<FleetTelemetryErrorsResponse>> getRecentFleetTelemetryErrorsAsync()
 ```
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -78,6 +90,12 @@ CompletableFuture<ApiResponse<PublicKeyResponse>> getPublicKeyForADomainAsync(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `domain` | `String` | Query, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -111,6 +129,12 @@ CompletableFuture<ApiResponse<RegisterPartnerResponse>> registerAPartnerAccountA
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`RegisterPartnerRequest`](../../doc/models/register-partner-request.md) | Body, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 

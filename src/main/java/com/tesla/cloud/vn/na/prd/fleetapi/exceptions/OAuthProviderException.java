@@ -8,15 +8,15 @@ package com.tesla.cloud.vn.na.prd.fleetapi.exceptions;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonSetter;
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OauthProviderError;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthProviderError;
 import io.apimatic.coreinterfaces.http.Context;
 
 /**
- * This is a model class for OauthProviderException type.
+ * This is a model class for OAuthProviderException type.
  */
-public class OauthProviderException extends ApiException {
-    private static final long serialVersionUID = 3585874428095013828L;
-    private OauthProviderError error;
+public class OAuthProviderException extends ApiException {
+    private static final long serialVersionUID = 891711558282671460L;
+    private OAuthProviderError error;
     private String errorDescription;
     private String errorUri;
 
@@ -25,7 +25,7 @@ public class OauthProviderException extends ApiException {
      * @param   reason  The reason for throwing exception
      * @param   context The context of the API exception
      */
-    public OauthProviderException(String reason, Context context) {
+    public OAuthProviderException(String reason, Context context) {
         super(reason, context);
     }
 
@@ -33,20 +33,20 @@ public class OauthProviderException extends ApiException {
     /**
      * Getter for Error.
      * Gets or sets error code.
-     * @return Returns the OauthProviderError
+     * @return Returns the OAuthProviderError
      */
     @JsonGetter("error")
-    public OauthProviderError getError() {
+    public OAuthProviderError getError() {
         return this.error;
     }
 
     /**
      * Setter for Error.
      * Gets or sets error code.
-     * @param error Value for OauthProviderError
+     * @param error Value for OAuthProviderError
      */
     @JsonSetter("error")
-    private void setError(OauthProviderError error) {
+    private void setError(OAuthProviderError error) {
         this.error = error;
     }
 
@@ -95,12 +95,12 @@ public class OauthProviderException extends ApiException {
     }
 
     /**
-     * Converts this OauthProviderException into string format.
+     * Converts this OAuthProviderException into string format.
      * @return String representation of this class
      */
     @Override
     public String toString() {
-        return "OauthProviderException [" + "statusCode=" + getResponseCode() + ", message="
+        return "OAuthProviderException [" + "statusCode=" + getResponseCode() + ", message="
                 + getMessage() + ", error=" + error + ", errorDescription=" + errorDescription
                 + ", errorUri=" + errorUri + "]";
     }

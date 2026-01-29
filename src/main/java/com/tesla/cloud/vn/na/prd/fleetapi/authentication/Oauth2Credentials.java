@@ -7,8 +7,10 @@
 package com.tesla.cloud.vn.na.prd.fleetapi.authentication;
 
 import com.tesla.cloud.vn.na.prd.fleetapi.exceptions.ApiException;
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OauthToken;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeOauth2;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -18,39 +20,46 @@ import java.util.concurrent.CompletableFuture;
 public interface Oauth2Credentials {
 
     /**
-     * String value for oauthClientId.
-     * @return oauthClientId
+     * String value for oAuthClientId.
+     * @return oAuthClientId
      */
-    String getOauthClientId();
+    String getOAuthClientId();
 
     /**
-     * String value for oauthClientSecret.
-     * @return oauthClientSecret
+     * String value for oAuthClientSecret.
+     * @return oAuthClientSecret
      */
-    String getOauthClientSecret();
+    String getOAuthClientSecret();
 
     /**
-     * String value for oauthRedirectUri.
-     * @return oauthRedirectUri
+     * String value for oAuthRedirectUri.
+     * @return oAuthRedirectUri
      */
-    String getOauthRedirectUri();
+    String getOAuthRedirectUri();
 
     /**
-     * OauthToken value for oauthToken.
-     * @return oauthToken
+     * OAuthToken value for oAuthToken.
+     * @return oAuthToken
      */
-    OauthToken getOauthToken();
+    OAuthToken getOAuthToken();
+
+    /**
+     * List of OAuthScopeOauth2 value for oAuthScopes.
+     * @return oAuthScopes
+     */
+    List<OAuthScopeOauth2> getOAuthScopes();
 
     /**
      * Checks if provided credentials matched with existing ones.
-     * @param oauthClientId String value for credentials.
-     * @param oauthClientSecret String value for credentials.
-     * @param oauthRedirectUri String value for credentials.
-     * @param oauthToken OauthToken value for credentials.
+     * @param oAuthClientId String value for credentials.
+     * @param oAuthClientSecret String value for credentials.
+     * @param oAuthRedirectUri String value for credentials.
+     * @param oAuthToken OAuthToken value for credentials.
+     * @param oAuthScopes List of OAuthScopeOauth2 value for credentials.
      * @return true if credentials matched.
      */
-    boolean equals(String oauthClientId, String oauthClientSecret, String oauthRedirectUri,
-            OauthToken oauthToken);
+    boolean equals(String oAuthClientId, String oAuthClientSecret, String oAuthRedirectUri,
+            OAuthToken oAuthToken, List<OAuthScopeOauth2> oAuthScopes);
 
     /**
      * Build an authorization URL for taking the user's consent to access data.
@@ -79,51 +88,51 @@ public interface Oauth2Credentials {
      * @param authorizationCode Authorization code returned by the OAuth provider.
      * @param additionalParameters Additional parameters to send during authorization.
      */
-    CompletableFuture<OauthToken> fetchTokenAsync(final String authorizationCode,
+    CompletableFuture<OAuthToken> fetchTokenAsync(final String authorizationCode,
             final Map<String, Object> additionalParameters);
 
     /**
      * Fetch the OAuth token asynchronously.
      * @param authorizationCode Authorization code returned by the OAuth provider.
      */
-    CompletableFuture<OauthToken> fetchTokenAsync(final String authorizationCode);
+    CompletableFuture<OAuthToken> fetchTokenAsync(final String authorizationCode);
 
     /**
      * Fetch the OAuth token.
      * @param authorizationCode Authorization code returned by the OAuth provider.
      * @param additionalParameters Additional parameters to send during authorization.
      */
-    OauthToken fetchToken(String authorizationCode,
+    OAuthToken fetchToken(String authorizationCode,
             Map<String, Object> additionalParameters) throws ApiException, IOException;
 
     /**
      * Fetch the OAuth token.
      * @param authorizationCode Authorization code returned by the OAuth provider
      */
-    OauthToken fetchToken(String authorizationCode) throws ApiException, IOException;
+    OAuthToken fetchToken(String authorizationCode) throws ApiException, IOException;
 
     /**
      * Refresh the OAuth token.
      * @param additionalParameters Additional parameters to send during token refresh.
      */
-    CompletableFuture<OauthToken> refreshTokenAsync(final Map<String, Object> additionalParameters);
+    CompletableFuture<OAuthToken> refreshTokenAsync(final Map<String, Object> additionalParameters);
 
     /**
      * Refresh the OAuth token.
      */
-    CompletableFuture<OauthToken> refreshTokenAsync();
+    CompletableFuture<OAuthToken> refreshTokenAsync();
 
     /**
      * Refresh the OAuth token.
      * @param additionalParameters Additional parameters to send during token refresh.
      */
-    OauthToken refreshToken(final Map<String, Object> additionalParameters) 
+    OAuthToken refreshToken(final Map<String, Object> additionalParameters) 
             throws ApiException, IOException;
 
     /**
      * Refresh the OAuth token.
      */
-    OauthToken refreshToken() throws ApiException, IOException;
+    OAuthToken refreshToken() throws ApiException, IOException;
 
     /**
      * Has the OAuth token expired?.

@@ -29,7 +29,7 @@ VehiclesController vehiclesController = client.getVehiclesController();
 * [Create or Update Fleet Telemetry Configuration](../../doc/controllers/vehicles.md#create-or-update-fleet-telemetry-configuration)
 * [Get Fleet Telemetry Configuration](../../doc/controllers/vehicles.md#get-fleet-telemetry-configuration)
 * [Delete Fleet Telemetry Configuration](../../doc/controllers/vehicles.md#delete-fleet-telemetry-configuration)
-* [Configure Fleet Telemetry Using Signed JWS Token](../../doc/controllers/vehicles.md#configure-fleet-telemetry-using-signed-jws-token)
+* [Configure Fleet Telemetry Using Signed Jws Token](../../doc/controllers/vehicles.md#configure-fleet-telemetry-using-signed-jws-token)
 * [Get Fleet Telemetry Errors for a Vehicle](../../doc/controllers/vehicles.md#get-fleet-telemetry-errors-for-a-vehicle)
 
 
@@ -38,6 +38,12 @@ VehiclesController vehiclesController = client.getVehiclesController();
 ```java
 CompletableFuture<ApiResponse<Api1VehiclesResponse>> listVehiclesAsync()
 ```
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -69,6 +75,12 @@ CompletableFuture<ApiResponse<Api1VehiclesResponseGetVehicle>> getVehicleAsync(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `vehicleTag` | `String` | Template, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -103,6 +115,12 @@ CompletableFuture<ApiResponse<Api1VehiclesMobileEnabledResponse>> mobileEnabledA
 |  --- | --- | --- | --- |
 | `vehicleTag` | `String` | Template, Required | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `getResult()` getter of this instance returns the response data which is of type [`Api1VehiclesMobileEnabledResponse`](../../doc/models/api-1-vehicles-mobile-enabled-response.md).
@@ -135,6 +153,12 @@ CompletableFuture<ApiResponse<Api1VehiclesNearbyChargingSitesResponse>> nearbyCh
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `vehicleTag` | `String` | Template, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -169,6 +193,12 @@ CompletableFuture<ApiResponse<SiteInfoResponse>> vehicleLiveDataAsync(
 |  --- | --- | --- | --- |
 | `vehicleTag` | `String` | Template, Required | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `getResult()` getter of this instance returns the response data which is of type [`SiteInfoResponse`](../../doc/models/site-info-response.md).
@@ -201,6 +231,12 @@ CompletableFuture<ApiResponse<Api1VehiclesWakeUpResponse>> wakeUpVehicleAsync(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `vehicleTag` | `String` | Template, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -235,6 +271,12 @@ CompletableFuture<ApiResponse<SiteInfoResponse>> vehicleSpecsAsync(
 |  --- | --- | --- | --- |
 | `vin` | `String` | Template, Required | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `getResult()` getter of this instance returns the response data which is of type [`SiteInfoResponse`](../../doc/models/site-info-response.md).
@@ -268,6 +310,12 @@ CompletableFuture<ApiResponse<Api1DxVehiclesOptionsResponse>> vehicleOptionsAsyn
 |  --- | --- | --- | --- |
 | `vin` | `String` | Query, Required | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `getResult()` getter of this instance returns the response data which is of type [`Api1DxVehiclesOptionsResponse`](../../doc/models/api-1-dx-vehicles-options-response.md).
@@ -293,6 +341,12 @@ vehiclesController.vehicleOptionsAsync(vin).thenAccept(result -> {
 ```java
 CompletableFuture<ApiResponse<Api1DxWarrantyDetailsResponse>> warrantyDetailsAsync()
 ```
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -324,6 +378,12 @@ CompletableFuture<ApiResponse<DriversResponse>> getAllowedDriversForAVehicleAsyn
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `vehicleTag` | `String` | Template, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -358,6 +418,12 @@ CompletableFuture<ApiResponse<SimpleOkResponse>> removeDriverAccessFromAVehicleA
 |  --- | --- | --- | --- |
 | `vehicleTag` | `String` | Template, Required | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `getResult()` getter of this instance returns the response data which is of type [`SimpleOkResponse`](../../doc/models/simple-ok-response.md).
@@ -391,6 +457,12 @@ CompletableFuture<ApiResponse<SiteInfoResponse>> getEligibleVehicleSubscriptions
 |  --- | --- | --- | --- |
 | `vin` | `String` | Query, Required | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `getResult()` getter of this instance returns the response data which is of type [`SiteInfoResponse`](../../doc/models/site-info-response.md).
@@ -423,6 +495,12 @@ CompletableFuture<ApiResponse<SiteInfoResponse>> getEligibleVehicleUpgradesAsync
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `vin` | `String` | Query, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -458,6 +536,12 @@ CompletableFuture<ApiResponse<Void>> setEnterprisePayerRolesAsync(
 |  --- | --- | --- | --- |
 | `vin` | `String` | Template, Required | - |
 | `body` | [`EnterprisePayerRequest`](../../doc/models/enterprise-payer-request.md) | Body, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -496,6 +580,12 @@ CompletableFuture<ApiResponse<Object>> getEnterpriseRolesForAVehicleAsync(
 |  --- | --- | --- | --- |
 | `vin` | `String` | Template, Required | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `getResult()` getter of this instance returns the response data which is of type `Object`.
@@ -528,6 +618,12 @@ CompletableFuture<ApiResponse<Object>> getFleetStatusForVehiclesAsync(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`FleetStatusRequest`](../../doc/models/fleet-status-request.md) | Body, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -563,6 +659,12 @@ CompletableFuture<ApiResponse<Object>> createOrUpdateFleetTelemetryConfiguration
 |  --- | --- | --- | --- |
 | `body` | `Object` | Body, Required | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `getResult()` getter of this instance returns the response data which is of type `Object`.
@@ -595,6 +697,12 @@ CompletableFuture<ApiResponse<Object>> getFleetTelemetryConfigurationAsync(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `vehicleTag` | `String` | Template, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -629,6 +737,12 @@ CompletableFuture<ApiResponse<Object>> deleteFleetTelemetryConfigurationAsync(
 |  --- | --- | --- | --- |
 | `vehicleTag` | `String` | Template, Required | - |
 
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
+
 ## Response Type
 
 This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `getResult()` getter of this instance returns the response data which is of type `Object`.
@@ -649,7 +763,7 @@ vehiclesController.deleteFleetTelemetryConfigurationAsync(vehicleTag).thenAccept
 ```
 
 
-# Configure Fleet Telemetry Using Signed JWS Token
+# Configure Fleet Telemetry Using Signed Jws Token
 
 ```java
 CompletableFuture<ApiResponse<Object>> configureFleetTelemetryUsingSignedJwsTokenAsync(
@@ -661,6 +775,12 @@ CompletableFuture<ApiResponse<Object>> configureFleetTelemetryUsingSignedJwsToke
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `body` | [`FleetTelemetryJwsRequest`](../../doc/models/fleet-telemetry-jws-request.md) | Body, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 
@@ -695,6 +815,12 @@ CompletableFuture<ApiResponse<Object>> getFleetTelemetryErrorsForAVehicleAsync(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `vehicleTag` | `String` | Template, Required | - |
+
+## Requires scope
+
+### oauth2
+
+`energy_cmds`, `energy_device_data`, `enterprise_management`, `offline_access`, `openid`, `user_data`, `vehicle_charging_cmds`, `vehicle_cmds`, `vehicle_device_data`, `vehicle_location`, `vehicle_specs`
 
 ## Response Type
 

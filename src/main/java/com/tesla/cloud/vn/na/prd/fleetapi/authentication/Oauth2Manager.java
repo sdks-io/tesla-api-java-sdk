@@ -8,16 +8,20 @@ package com.tesla.cloud.vn.na.prd.fleetapi.authentication;
 
 import com.tesla.cloud.vn.na.prd.fleetapi.ApiHelper;
 import com.tesla.cloud.vn.na.prd.fleetapi.Server;
-import com.tesla.cloud.vn.na.prd.fleetapi.controllers.OauthAuthorizationController;
+import com.tesla.cloud.vn.na.prd.fleetapi.controllers.OAuthAuthorizationController;
 import com.tesla.cloud.vn.na.prd.fleetapi.exceptions.ApiException;
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OauthToken;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeOauth2;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
 import io.apimatic.core.GlobalConfiguration;
 import io.apimatic.core.authentication.HeaderAuth;
 import io.apimatic.coreinterfaces.http.request.ArraySerializationFormat;
 import java.io.IOException;
 import java.util.Base64;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -29,7 +33,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
     /**
      * Private instance of OAuth 2 API controller.
      */
-    private OauthAuthorizationController oAuthApi;
+    private OAuthAuthorizationController oAuthApi;
 
     /**
      * Private instance of the configuration to be used.
@@ -46,7 +50,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
      */
     public Oauth2Manager(Oauth2Model authModel) {
         super(Collections.singletonMap("Authorization",
-                getAuthorizationHeader(authModel.getOauthToken())));
+                getAuthorizationHeader(authModel.getOAuthToken())));
         this.authModel = authModel;
     }
 
@@ -56,58 +60,70 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
     */
     public void applyGlobalConfiguration(GlobalConfiguration config) {
         this.config = config;
-        this.oAuthApi = new OauthAuthorizationController(config);
+        this.oAuthApi = new OAuthAuthorizationController(config);
     }
 
 
     /**
-     * String value for oauthClientId.
-     * @return oauthClientId
+     * String value for oAuthClientId.
+     * @return oAuthClientId
      */
-    public String getOauthClientId() {
-        return authModel.getOauthClientId();
+    public String getOAuthClientId() {
+        return authModel.getOAuthClientId();
     }
 
     /**
-     * String value for oauthClientSecret.
-     * @return oauthClientSecret
+     * String value for oAuthClientSecret.
+     * @return oAuthClientSecret
      */
-    public String getOauthClientSecret() {
-        return authModel.getOauthClientSecret();
+    public String getOAuthClientSecret() {
+        return authModel.getOAuthClientSecret();
     }
 
     /**
-     * String value for oauthRedirectUri.
-     * @return oauthRedirectUri
+     * String value for oAuthRedirectUri.
+     * @return oAuthRedirectUri
      */
-    public String getOauthRedirectUri() {
-        return authModel.getOauthRedirectUri();
+    public String getOAuthRedirectUri() {
+        return authModel.getOAuthRedirectUri();
     }
 
     /**
-     * OauthToken value for oauthToken.
-     * @return oauthToken
+     * OAuthToken value for oAuthToken.
+     * @return oAuthToken
      */
-    public OauthToken getOauthToken() {
-        return authModel.getOauthToken();
+    public OAuthToken getOAuthToken() {
+        return authModel.getOAuthToken();
+    }
+
+    /**
+     * List of OAuthScopeOauth2 value for oAuthScopes.
+     * @return oAuthScopes
+     */
+    public List<OAuthScopeOauth2> getOAuthScopes() {
+        return authModel.getOAuthScopes();
     }
 
     /**
      * Checks if provided credentials matched with existing ones.
-     * @param oauthClientId String value for credentials.
-     * @param oauthClientSecret String value for credentials.
-     * @param oauthRedirectUri String value for credentials.
-     * @param oauthToken OauthToken value for credentials.
+     * @param oAuthClientId String value for credentials.
+     * @param oAuthClientSecret String value for credentials.
+     * @param oAuthRedirectUri String value for credentials.
+     * @param oAuthToken OAuthToken value for credentials.
+     * @param oAuthScopes List of OAuthScopeOauth2 value for credentials.
      * @return true if credentials matched.
      */
-    public boolean equals(String oauthClientId, String oauthClientSecret, String oauthRedirectUri,
-            OauthToken oauthToken) {
-        return oauthClientId.equals(getOauthClientId())
-                && oauthClientSecret.equals(getOauthClientSecret())
-                && oauthRedirectUri.equals(getOauthRedirectUri())
-                && ((getOauthToken() == null && oauthToken == null)
-                        || (getOauthToken() != null && oauthToken != null
-                                && oauthToken.toString().equals(getOauthToken().toString())));
+    public boolean equals(String oAuthClientId, String oAuthClientSecret, String oAuthRedirectUri,
+            OAuthToken oAuthToken, List<OAuthScopeOauth2> oAuthScopes) {
+        return oAuthClientId.equals(getOAuthClientId())
+                && oAuthClientSecret.equals(getOAuthClientSecret())
+                && oAuthRedirectUri.equals(getOAuthRedirectUri())
+                && ((getOAuthToken() == null && oAuthToken == null)
+                        || (getOAuthToken() != null && oAuthToken != null
+                                && oAuthToken.toString().equals(getOAuthToken().toString())))
+                && ((getOAuthScopes() == null && oAuthScopes == null)
+                        || (getOAuthScopes() != null && oAuthScopes != null
+                                && oAuthScopes.equals(getOAuthScopes())));
     }
 
     /**
@@ -116,9 +132,9 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
      */
     @Override
     public String toString() {
-        return "Oauth2Manager [" + "oauthClientId=" + getOauthClientId() + ", oauthClientSecret="
-                + getOauthClientSecret() + ", oauthRedirectUri=" + getOauthRedirectUri()
-                + ", oauthToken=" + getOauthToken() + "]";
+        return "Oauth2Manager [" + "oAuthClientId=" + getOAuthClientId() + ", oAuthClientSecret="
+                + getOAuthClientSecret() + ", oAuthRedirectUri=" + getOAuthRedirectUri()
+                + ", oAuthToken=" + getOAuthToken() + ", oAuthScopes=" + getOAuthScopes() + "]";
     }
 
     /**
@@ -139,8 +155,9 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
             private static final long serialVersionUID = 1L;
             {
                 put("response_type", "code");
-                put("client_id", getOauthClientId());
-                put("redirect_uri", getOauthRedirectUri());
+                put("client_id", getOAuthClientId());
+                put("redirect_uri", getOAuthRedirectUri());
+                put("scope", stringJoin(getOAuthScopes(), " "));
                 put("state", state);
             }
         };
@@ -178,16 +195,16 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
      * @param authorizationCode Authorization code returned by the OAuth provider.
      * @param additionalParameters Additional parameters to send during authorization.
      */
-    public CompletableFuture<OauthToken> fetchTokenAsync(final String authorizationCode,
+    public CompletableFuture<OAuthToken> fetchTokenAsync(final String authorizationCode,
             final Map<String, Object> additionalParameters) {
         final Map<String, Object> aparams =
                 additionalParameters == null ? new HashMap<String, Object>() : additionalParameters;
         return oAuthApi.requestTokenOauth2Async(
             getBasicAuthForClient(),
             authorizationCode,
-            getOauthRedirectUri(),
+            getOAuthRedirectUri(),
             aparams).thenApply(result -> {
-                OauthToken token = result.getResult();
+                OAuthToken token = result.getResult();
                 Long expiresIn = token.getExpiresIn();
                 if (expiresIn != null && expiresIn != 0) {
                     token.setExpiry((System.currentTimeMillis() / 1000L) + token.getExpiresIn());
@@ -200,7 +217,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
      * Fetch the OAuth token asynchronously.
      * @param authorizationCode Authorization code returned by the OAuth provider.
      */
-    public CompletableFuture<OauthToken> fetchTokenAsync(final String authorizationCode) {
+    public CompletableFuture<OAuthToken> fetchTokenAsync(final String authorizationCode) {
         return fetchTokenAsync(authorizationCode, null);
     }
 
@@ -209,14 +226,14 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
      * @param authorizationCode Authorization code returned by the OAuth provider.
      * @param additionalParameters Additional parameters to send during authorization.
      */
-    public OauthToken fetchToken(String authorizationCode, Map<String, Object> additionalParameters)
+    public OAuthToken fetchToken(String authorizationCode, Map<String, Object> additionalParameters)
             throws ApiException, IOException {
         final Map<String, Object> aparams =
                 additionalParameters == null ? new HashMap<String, Object>() : additionalParameters;
-        OauthToken token = oAuthApi.requestTokenOauth2(
+        OAuthToken token = oAuthApi.requestTokenOauth2(
             getBasicAuthForClient(),
             authorizationCode,
-            getOauthRedirectUri(),
+            getOAuthRedirectUri(),
             aparams).getResult();
 
         if (token.getExpiresIn() != null && token.getExpiresIn() != 0) {
@@ -230,7 +247,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
      * Fetch the OAuth token.
      * @param authorizationCode Authorization code returned by the OAuth provider
      */
-    public OauthToken fetchToken(String authorizationCode) throws ApiException, IOException {
+    public OAuthToken fetchToken(String authorizationCode) throws ApiException, IOException {
         return fetchToken(authorizationCode, null);
     }
 
@@ -238,15 +255,15 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
      * Refresh the OAuth token.
      * @param additionalParameters Additional parameters to send during token refresh.
      */
-    public CompletableFuture<OauthToken> refreshTokenAsync(
+    public CompletableFuture<OAuthToken> refreshTokenAsync(
             final Map<String, Object> additionalParameters) {
 
         final Map<String, Object> aparams =
                 additionalParameters == null ? new HashMap<String, Object>() : additionalParameters;
         return oAuthApi.refreshTokenOauth2Async(
             getBasicAuthForClient(),
-            getOauthToken().getRefreshToken(),
-            null,
+            getOAuthToken().getRefreshToken(),
+            stringJoin(getOAuthScopes(), " "),
             aparams).thenApply(token -> {
                 return token.getResult();
             });
@@ -255,7 +272,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
     /**
      * Refresh the OAuth token.
      */
-    public CompletableFuture<OauthToken> refreshTokenAsync() {
+    public CompletableFuture<OAuthToken> refreshTokenAsync() {
         return refreshTokenAsync(null);
     }
 
@@ -263,14 +280,14 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
      * Refresh the OAuth token.
      * @param additionalParameters Additional parameters to send during token refresh.
      */
-    public OauthToken refreshToken(final Map<String, Object> additionalParameters)
+    public OAuthToken refreshToken(final Map<String, Object> additionalParameters)
             throws ApiException, IOException {
         final Map<String, Object> aparams =
                 additionalParameters == null ? new HashMap<String, Object>() : additionalParameters;
-        OauthToken token = oAuthApi.refreshTokenOauth2(
+        OAuthToken token = oAuthApi.refreshTokenOauth2(
             getBasicAuthForClient(),
-            getOauthToken().getRefreshToken(),
-            null,
+            getOAuthToken().getRefreshToken(),
+            stringJoin(getOAuthScopes(), " "),
             aparams).getResult();
         return token;
     }
@@ -278,7 +295,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
     /**
      * Refresh the OAuth token.
      */
-    public OauthToken refreshToken() throws ApiException, IOException {
+    public OAuthToken refreshToken() throws ApiException, IOException {
         return refreshToken(null);
     }
 
@@ -287,22 +304,43 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
      * @return Authorization header value for this client
      */
     private String getBasicAuthForClient() {
-        String val = getOauthClientId() + ":" + getOauthClientSecret();
+        String val = getOAuthClientId() + ":" + getOAuthClientSecret();
         return "Basic " + new String(Base64.getEncoder().encodeToString(val.getBytes()));
     }
 
+    /**
+     * Join string collection elements using delimiter.
+     * @param col String collection to join
+     * @param delim Delimiter
+     * @return String joined by delimiter
+     */
+    private String stringJoin(Collection<?> col, String delim) {
+        if (col == null) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder();
+        Iterator<?> iter = col.iterator();
+        if (iter.hasNext()) {
+            sb.append(iter.next().toString());
+        }
+        while (iter.hasNext()) {
+            sb.append(delim);
+            sb.append(iter.next().toString());
+        }
+        return sb.toString();
+    }
 
     /**
      * Has the OAuth token expired?.
      * @return True if expired
      */
     public boolean isTokenExpired() {
-        if (getOauthToken() == null) {
+        if (getOAuthToken() == null) {
             throw new IllegalStateException("OAuth token is missing.");
         }
 
-        return getOauthToken().getExpiry() != null 
-            && getOauthToken().getExpiry() < (System.currentTimeMillis() / 1000L); 
+        return getOAuthToken().getExpiry() != null 
+            && getOAuthToken().getExpiry() < (System.currentTimeMillis() / 1000L); 
     }
 
     /**
@@ -310,7 +348,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
     * @param token OAuth token
     * @return Authorization header
     */
-    private static String getAuthorizationHeader(OauthToken token) {
+    private static String getAuthorizationHeader(OAuthToken token) {
         if (token == null) {
             return null;
         }
@@ -322,7 +360,7 @@ public class Oauth2Manager extends HeaderAuth implements Oauth2Credentials {
     */
     @Override
     public void validate() {
-        if (getOauthToken() == null) {
+        if (getOAuthToken() == null) {
             setErrorMessage("Client is not authorized."
                 + " An OAuth token is needed to make API calls.");
             setValidity(false);

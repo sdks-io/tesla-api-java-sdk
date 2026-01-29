@@ -6,58 +6,70 @@
 
 package com.tesla.cloud.vn.na.prd.fleetapi.authentication;
 
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OauthToken;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeOauth2;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
+import java.util.List;
 
 /**
  * A data class for OAuth 2 Authorization Code Grant credentials.
  */
 public class Oauth2Model {
-    private String oauthClientId;
-    private String oauthClientSecret;
-    private String oauthRedirectUri;
-    private OauthToken oauthToken;
+    private String oAuthClientId;
+    private String oAuthClientSecret;
+    private String oAuthRedirectUri;
+    private OAuthToken oAuthToken;
+    private List<OAuthScopeOauth2> oAuthScopes;
 
     /**
      * A Constructor for Oauth2Model.
      */
-    private Oauth2Model(String oauthClientId, String oauthClientSecret, String oauthRedirectUri,
-            OauthToken oauthToken) {
-        this.oauthClientId = oauthClientId;
-        this.oauthClientSecret = oauthClientSecret;
-        this.oauthRedirectUri = oauthRedirectUri;
-        this.oauthToken = oauthToken;
+    private Oauth2Model(String oAuthClientId, String oAuthClientSecret, String oAuthRedirectUri,
+            OAuthToken oAuthToken, List<OAuthScopeOauth2> oAuthScopes) {
+        this.oAuthClientId = oAuthClientId;
+        this.oAuthClientSecret = oAuthClientSecret;
+        this.oAuthRedirectUri = oAuthRedirectUri;
+        this.oAuthToken = oAuthToken;
+        this.oAuthScopes = oAuthScopes;
     }
 
     /**
-     * Getter for oauthClientId.
-     * @return oauthClientId The value of OAuthClientId.
+     * Getter for oAuthClientId.
+     * @return oAuthClientId The value of OAuthClientId.
      */
-    public String getOauthClientId() {
-        return this.oauthClientId;
+    public String getOAuthClientId() {
+        return this.oAuthClientId;
     }
 
     /**
-     * Getter for oauthClientSecret.
-     * @return oauthClientSecret The value of OAuthClientSecret.
+     * Getter for oAuthClientSecret.
+     * @return oAuthClientSecret The value of OAuthClientSecret.
      */
-    public String getOauthClientSecret() {
-        return this.oauthClientSecret;
+    public String getOAuthClientSecret() {
+        return this.oAuthClientSecret;
     }
 
     /**
-     * Getter for oauthRedirectUri.
-     * @return oauthRedirectUri The value of OAuthRedirectUri.
+     * Getter for oAuthRedirectUri.
+     * @return oAuthRedirectUri The value of OAuthRedirectUri.
      */
-    public String getOauthRedirectUri() {
-        return this.oauthRedirectUri;
+    public String getOAuthRedirectUri() {
+        return this.oAuthRedirectUri;
     }
 
     /**
-     * Getter for oauthToken.
-     * @return oauthToken The value of OAuthToken.
+     * Getter for oAuthToken.
+     * @return oAuthToken The value of OAuthToken.
      */
-    public OauthToken getOauthToken() {
-        return this.oauthToken;
+    public OAuthToken getOAuthToken() {
+        return this.oAuthToken;
+    }
+
+    /**
+     * Getter for oAuthScopes.
+     * @return oAuthScopes The value of OAuthScopes.
+     */
+    public List<OAuthScopeOauth2> getOAuthScopes() {
+        return this.oAuthScopes;
     }
 
     /**
@@ -66,92 +78,104 @@ public class Oauth2Model {
      * @return a new {@link Oauth2Model.Builder} object.
      */
     public Builder toBuilder() {
-        return new Builder(getOauthClientId(), getOauthClientSecret(), getOauthRedirectUri())
-            .oauthToken(getOauthToken());
+        return new Builder(getOAuthClientId(), getOAuthClientSecret(), getOAuthRedirectUri())
+            .oAuthToken(getOAuthToken())
+            .oAuthScopes(getOAuthScopes());
     }
 
     /**
      * A Builder class for OAuth 2 Authorization Code Grant credentials.
      */
     public static class Builder {
-        private String oauthClientId;
-        private String oauthClientSecret;
-        private String oauthRedirectUri;
-        private OauthToken oauthToken;
+        private String oAuthClientId;
+        private String oAuthClientSecret;
+        private String oAuthRedirectUri;
+        private OAuthToken oAuthToken;
+        private List<OAuthScopeOauth2> oAuthScopes;
 
         /**
          * The constructor with required auth credentials.
-         * @param oauthClientId The value of OauthClientId.
-         * @param oauthClientSecret The value of OauthClientSecret.
-         * @param oauthRedirectUri The value of OauthRedirectUri.
+         * @param oAuthClientId The value of OAuthClientId.
+         * @param oAuthClientSecret The value of OAuthClientSecret.
+         * @param oAuthRedirectUri The value of OAuthRedirectUri.
          */
-        public Builder(String oauthClientId, String oauthClientSecret, String oauthRedirectUri) {
-            if (oauthClientId == null) {
-                throw new NullPointerException("OauthClientId cannot be null.");
+        public Builder(String oAuthClientId, String oAuthClientSecret, String oAuthRedirectUri) {
+            if (oAuthClientId == null) {
+                throw new NullPointerException("OAuthClientId cannot be null.");
             }
 
-            if (oauthClientSecret == null) {
-                throw new NullPointerException("OauthClientSecret cannot be null.");
+            if (oAuthClientSecret == null) {
+                throw new NullPointerException("OAuthClientSecret cannot be null.");
             }
 
-            if (oauthRedirectUri == null) {
-                throw new NullPointerException("OauthRedirectUri cannot be null.");
+            if (oAuthRedirectUri == null) {
+                throw new NullPointerException("OAuthRedirectUri cannot be null.");
             }
 
-            this.oauthClientId = oauthClientId;
-            this.oauthClientSecret = oauthClientSecret;
-            this.oauthRedirectUri = oauthRedirectUri;
+            this.oAuthClientId = oAuthClientId;
+            this.oAuthClientSecret = oAuthClientSecret;
+            this.oAuthRedirectUri = oAuthRedirectUri;
         }
 
         /**
-         * Setter for oauthClientId.
-         * @param oauthClientId The value of OAuthClientId.
+         * Setter for oAuthClientId.
+         * @param oAuthClientId The value of OAuthClientId.
          * @return Builder The current instance of Builder.
          */
-        public Builder oauthClientId(String oauthClientId) {
-            if (oauthClientId == null) {
-                throw new NullPointerException("OauthClientId cannot be null.");
+        public Builder oAuthClientId(String oAuthClientId) {
+            if (oAuthClientId == null) {
+                throw new NullPointerException("OAuthClientId cannot be null.");
             }
 
-            this.oauthClientId = oauthClientId;
+            this.oAuthClientId = oAuthClientId;
             return this;
         }
 
         /**
-         * Setter for oauthClientSecret.
-         * @param oauthClientSecret The value of OAuthClientSecret.
+         * Setter for oAuthClientSecret.
+         * @param oAuthClientSecret The value of OAuthClientSecret.
          * @return Builder The current instance of Builder.
          */
-        public Builder oauthClientSecret(String oauthClientSecret) {
-            if (oauthClientSecret == null) {
-                throw new NullPointerException("OauthClientSecret cannot be null.");
+        public Builder oAuthClientSecret(String oAuthClientSecret) {
+            if (oAuthClientSecret == null) {
+                throw new NullPointerException("OAuthClientSecret cannot be null.");
             }
 
-            this.oauthClientSecret = oauthClientSecret;
+            this.oAuthClientSecret = oAuthClientSecret;
             return this;
         }
 
         /**
-         * Setter for oauthRedirectUri.
-         * @param oauthRedirectUri The value of OAuthRedirectUri.
+         * Setter for oAuthRedirectUri.
+         * @param oAuthRedirectUri The value of OAuthRedirectUri.
          * @return Builder The current instance of Builder.
          */
-        public Builder oauthRedirectUri(String oauthRedirectUri) {
-            if (oauthRedirectUri == null) {
-                throw new NullPointerException("OauthRedirectUri cannot be null.");
+        public Builder oAuthRedirectUri(String oAuthRedirectUri) {
+            if (oAuthRedirectUri == null) {
+                throw new NullPointerException("OAuthRedirectUri cannot be null.");
             }
 
-            this.oauthRedirectUri = oauthRedirectUri;
+            this.oAuthRedirectUri = oAuthRedirectUri;
             return this;
         }
 
         /**
-         * Setter for oauthToken.
-         * @param oauthToken The value of OAuthToken.
+         * Setter for oAuthToken.
+         * @param oAuthToken The value of OAuthToken.
          * @return Builder The current instance of Builder.
          */
-        public Builder oauthToken(OauthToken oauthToken) {
-            this.oauthToken = oauthToken;
+        public Builder oAuthToken(OAuthToken oAuthToken) {
+            this.oAuthToken = oAuthToken;
+            return this;
+        }
+
+        /**
+         * Setter for oAuthScopes.
+         * @param oAuthScopes The value of OAuthScopes.
+         * @return Builder The current instance of Builder.
+         */
+        public Builder oAuthScopes(List<OAuthScopeOauth2> oAuthScopes) {
+            this.oAuthScopes = oAuthScopes;
             return this;
         }
 
@@ -160,7 +184,8 @@ public class Oauth2Model {
          * @return The instance of Oauth2Model.
          */
         public Oauth2Model build() {
-            return new Oauth2Model(oauthClientId, oauthClientSecret, oauthRedirectUri, oauthToken);
+            return new Oauth2Model(oAuthClientId, oAuthClientSecret, oAuthRedirectUri, oAuthToken,
+                    oAuthScopes);
         }
     }
 }

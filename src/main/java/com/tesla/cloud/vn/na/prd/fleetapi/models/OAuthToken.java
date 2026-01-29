@@ -11,9 +11,9 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonSetter;
 
 /**
- * This is a model class for OauthToken type.
+ * This is a model class for OAuthToken type.
  */
-public class OauthToken {
+public class OAuthToken {
     private String accessToken;
     private String tokenType;
     private Long expiresIn;
@@ -24,7 +24,7 @@ public class OauthToken {
     /**
      * Default constructor.
      */
-    public OauthToken() {
+    public OAuthToken() {
     }
 
     /**
@@ -36,7 +36,7 @@ public class OauthToken {
      * @param  expiry  Long value for expiry.
      * @param  refreshToken  String value for refreshToken.
      */
-    public OauthToken(
+    public OAuthToken(
             String accessToken,
             String tokenType,
             Long expiresIn,
@@ -176,9 +176,9 @@ public class OauthToken {
     }
 
     /**
-     * Builds a new {@link OauthToken.Builder} object.
+     * Builds a new {@link OAuthToken.Builder} object.
      * Creates the instance with the state of the current model.
-     * @return a new {@link OauthToken.Builder} object
+     * @return a new {@link OAuthToken.Builder} object
      */
     public Builder toBuilder() {
         Builder builder = new Builder(accessToken, tokenType)
@@ -190,7 +190,7 @@ public class OauthToken {
     }
 
     /**
-     * Class to build instances of {@link OauthToken}.
+     * Class to build instances of {@link OAuthToken}.
      */
     public static class Builder {
         private String accessToken;
@@ -277,11 +277,11 @@ public class OauthToken {
         }
 
         /**
-         * Builds a new {@link OauthToken} object using the set fields.
-         * @return {@link OauthToken}
+         * Builds a new {@link OAuthToken} object using the set fields.
+         * @return {@link OAuthToken}
          */
-        public OauthToken build() {
-            return new OauthToken(accessToken, tokenType, expiresIn, scope, expiry, refreshToken);
+        public OAuthToken build() {
+            return new OAuthToken(accessToken, tokenType, expiresIn, scope, expiry, refreshToken);
         }
     }
 }

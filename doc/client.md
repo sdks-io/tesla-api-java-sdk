@@ -20,8 +20,10 @@ import com.tesla.cloud.vn.na.prd.fleetapi.authentication.BearerAuthModel;
 import com.tesla.cloud.vn.na.prd.fleetapi.authentication.Oauth2Model;
 import com.tesla.cloud.vn.na.prd.fleetapi.exceptions.ApiException;
 import com.tesla.cloud.vn.na.prd.fleetapi.http.response.ApiResponse;
-import com.tesla.cloud.vn.na.prd.fleetapi.models.OauthToken;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthScopeOauth2;
+import com.tesla.cloud.vn.na.prd.fleetapi.models.OAuthToken;
 import java.io.IOException;
+import java.util.Arrays;
 import org.slf4j.event.Level;
 
 public class Program {
@@ -42,6 +44,10 @@ public class Program {
                     "OAuthClientSecret",
                     "OAuthRedirectUri"
                 )
+                .oAuthScopes(Arrays.asList(
+                        OAuthScopeOauth2.OPENID,
+                        OAuthScopeOauth2.OFFLINE_ACCESS
+                    ))
                 .build())
             .environment(Environment.PRODUCTION)
             .build();
@@ -63,7 +69,8 @@ The gateway for the SDK. This class acts as a factory for the Controllers and al
 | `getPartnerController()` | Provides access to Partner controller. | `PartnerController` |
 | `getUserController()` | Provides access to User controller. | `UserController` |
 | `getVehiclesController()` | Provides access to Vehicles controller. | `VehiclesController` |
-| `getOauthAuthorizationController()` | Provides access to OauthAuthorization controller. | `OauthAuthorizationController` |
+| `getVehicleCommandsController()` | Provides access to VehicleCommands controller. | `VehicleCommandsController` |
+| `getOAuthAuthorizationController()` | Provides access to OAuthAuthorization controller. | `OAuthAuthorizationController` |
 
 ### Methods
 
