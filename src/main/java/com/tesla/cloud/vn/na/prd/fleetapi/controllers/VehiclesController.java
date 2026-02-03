@@ -75,9 +75,7 @@ public final class VehiclesController extends BaseController {
                         .path("/api/1/vehicles")
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -126,9 +124,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -177,9 +173,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -228,9 +222,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -279,9 +271,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -330,9 +320,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -381,9 +369,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -432,9 +418,7 @@ public final class VehiclesController extends BaseController {
                                 .value(vin))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -476,9 +460,7 @@ public final class VehiclesController extends BaseController {
                         .path("/api/1/dx/warranty/details")
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -527,9 +509,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -578,9 +558,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.DELETE))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -629,9 +607,7 @@ public final class VehiclesController extends BaseController {
                                 .value(vin))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -680,9 +656,7 @@ public final class VehiclesController extends BaseController {
                                 .value(vin))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -739,9 +713,7 @@ public final class VehiclesController extends BaseController {
                         .headerParam(param -> param.key("Content-Type")
                                 .value("application/json").isRequired(false))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -788,9 +760,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -841,9 +811,7 @@ public final class VehiclesController extends BaseController {
                                 .value("application/json").isRequired(false))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -894,9 +862,7 @@ public final class VehiclesController extends BaseController {
                                 .value("application/json").isRequired(false))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -945,9 +911,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -996,9 +960,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.DELETE))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1049,9 +1011,7 @@ public final class VehiclesController extends BaseController {
                                 .value("application/json").isRequired(false))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -1100,9 +1060,7 @@ public final class VehiclesController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)

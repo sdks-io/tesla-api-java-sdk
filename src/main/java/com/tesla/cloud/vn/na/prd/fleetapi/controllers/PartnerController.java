@@ -67,9 +67,7 @@ public final class PartnerController extends BaseController {
                         .path("/api/1/partner_accounts/fleet_telemetry_error_vins")
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -111,9 +109,7 @@ public final class PartnerController extends BaseController {
                         .path("/api/1/partner_accounts/fleet_telemetry_errors")
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -162,9 +158,7 @@ public final class PartnerController extends BaseController {
                                 .value(domain))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -215,9 +209,7 @@ public final class PartnerController extends BaseController {
                                 .value("application/json").isRequired(false))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .or(orAuth -> orAuth
-                                        .add("thirdpartytoken")
-                                        .add("bearerAuth")))
+                                .add("thirdpartytoken"))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
