@@ -66,9 +66,9 @@ public final class UserController extends BaseController {
                         .path("/api/1/users/feature_config")
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -110,9 +110,9 @@ public final class UserController extends BaseController {
                         .path("/api/1/users/me")
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -154,9 +154,9 @@ public final class UserController extends BaseController {
                         .path("/api/1/users/orders")
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -198,9 +198,9 @@ public final class UserController extends BaseController {
                         .path("/api/1/users/region")
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)

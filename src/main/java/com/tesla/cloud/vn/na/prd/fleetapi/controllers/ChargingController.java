@@ -67,9 +67,9 @@ public final class ChargingController extends BaseController {
                         .path("/api/1/dx/charging/history")
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -120,9 +120,9 @@ public final class ChargingController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.DYNAMIC_API_RESPONSE)
@@ -164,9 +164,9 @@ public final class ChargingController extends BaseController {
                         .path("/api/1/dx/charging/sessions")
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)

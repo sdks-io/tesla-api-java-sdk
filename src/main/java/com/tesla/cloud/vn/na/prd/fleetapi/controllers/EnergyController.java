@@ -94,9 +94,9 @@ public final class EnergyController extends BaseController {
                                 .value("application/json").isRequired(false))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -182,9 +182,9 @@ public final class EnergyController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -263,9 +263,9 @@ public final class EnergyController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -314,9 +314,9 @@ public final class EnergyController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -374,9 +374,9 @@ public final class EnergyController extends BaseController {
                                 .value("application/json").isRequired(false))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -436,9 +436,9 @@ public final class EnergyController extends BaseController {
                                 .value("application/json").isRequired(false))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -497,9 +497,9 @@ public final class EnergyController extends BaseController {
                                 .value("application/json").isRequired(false))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -557,9 +557,9 @@ public final class EnergyController extends BaseController {
                                 .value("application/json").isRequired(false))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -617,9 +617,9 @@ public final class EnergyController extends BaseController {
                                 .value("application/json").isRequired(false))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.POST))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -661,9 +661,9 @@ public final class EnergyController extends BaseController {
                         .path("/api/1/products")
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
@@ -712,9 +712,9 @@ public final class EnergyController extends BaseController {
                                 .shouldEncode(true))
                         .headerParam(param -> param.key("accept").value("application/json"))
                         .withAuth(auth -> auth
-                                .and(andAuth -> andAuth
-                                        .add("bearerAuth")
-                                        .add("thirdpartytoken")))
+                                .or(orAuth -> orAuth
+                                        .add("thirdpartytoken")
+                                        .add("bearerAuth")))
                         .httpMethod(HttpMethod.GET))
                 .responseHandler(responseHandler -> responseHandler
                         .responseClassType(ResponseClassType.API_RESPONSE)
